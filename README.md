@@ -9,8 +9,28 @@
 
 Instead of letting an agent eyeball files or claim `"all fixed"` from memory, devkit forces every audit through zero-dependency Node.js scanners, a mandatory `STOP` approval gate before edits, verbatim line-quote checks, and `git diff` scope enforcement.
 
+## Before & After Hero Showcase
+
+Side-by-side results from real landing page builds comparing baseline generation against `devkit` (`anti-slop-design` art direction, design database, asset-first workflow, and Bento Card Architecture):
+
+### 1. ZoomSphere — Social Collaboration SaaS
+
+| Before (Baseline) | After (`devkit` Art Direction & Mini-UI Vignettes) |
+| :---: | :---: |
+| ![ZoomSphere Before](docs/assets/zerosphere-before.png) | ![ZoomSphere After](docs/assets/zerosphere-after.png) |
+
+### 2. Plumb — AI Workflow Automation SaaS
+
+| Before (Baseline) | After (`devkit` Bento Grid & Card Architecture) |
+| :---: | :---: |
+| ![Plumb Before](docs/assets/plumb-before.png) | ![Plumb After](docs/assets/plumb-after.png) |
+
+---
+
 ## Table of Contents
 
+- [Before & After Hero Showcase](#before--after-hero-showcase)
+- [What's New](#whats-new)
 - [How Good Is It?](#how-good-is-it)
 - [Getting Started](#getting-started)
 - [How to Use](#how-to-use)
@@ -18,6 +38,23 @@ Instead of letting an agent eyeball files or claim `"all fixed"` from memory, de
 - [Running Scanners Directly](#running-scanners-directly)
 - [Updating & Contributing](#updating--contributing)
 - [License](#license)
+
+---
+
+## What's New
+
+Improvements added across recent design-system and tooling iterations:
+
+- **Design Database (`anti-slop-design/database/`, 11 blueprints distilled from 73 real UI references)**:
+  - Business lookup router ([`INDEX.md`](anti-slop-design/database/INDEX.md)) matching SaaS (`b2b-crm-productivity-saas.md`, `social-collaboration-saas.md`), agency (`creative-digital-agency.md`), fintech (`fintech-banking.md`), EdTech (`education-edtech.md`), healthcare (`healthcare-wellness.md`), real estate (`real-estate-proptech.md`), and travel (`travel-hospitality.md`).
+  - **Modular Bento Grids & Interior Card Architecture** ([`bento-card-architecture.md`](anti-slop-design/database/bento-card-architecture.md), distilled from 16 card-design references): repeatable 12-column row ratios (`7+5`, `8+4`, `4+4+4`), exact geometry (`20–24px` outer radius, `12–16px` nested radius, `24–28px` padding, `16–20px` gap), whisper `1px` hairlines replacing nested heavy outlines, strict card copy ceiling (`2–5` word title + `0–1` line), and 6 interior graphic archetypes.
+  - **Mini-UI Window Vignettes** ([`dashboard-ui-vignettes.md`](anti-slop-design/database/dashboard-ui-vignettes.md)): calendar grids, Kanban boards, chat + floating toolbars, inverted dark KPI anchors, booking matrices, and map popovers.
+- **Art-Direction & Asset-First Workflow** ([`art-direction-and-assets.md`](anti-slop-design/references/art-direction-and-assets.md), [`design-tokens.md`](anti-slop-design/references/design-tokens.md), [`anti-patterns.md`](anti-slop-design/references/anti-patterns.md)):
+  - Mandatory *"What does 'premium' mean?"* pre-build intake gate integrated into [`SKILL.md`](SKILL.md) and [`anti-slop-design/SKILL.md`](anti-slop-design/SKILL.md).
+  - **Ink + Paper + Stages + Spots** `:root` token system, Vibe-to-Typography matching matrix, strict section copy budgets, and asset-first image generation before coding layout HTML/CSS.
+- **Linter & Verification Guardrails**:
+  - `lint-design.mjs` now detects **`TEXT_WALL_CARD`** (UI, blueprint, or pricing cards stacking `>= 3` prose/bullet items with zero graphic primitives) and validates `:root` font tokenization alongside `AI_DEFAULT_FONT`, backed by new unit tests in [`lint-design.test.mjs`](anti-slop-design/scripts/tests/lint-design.test.mjs).
+  - Built-in v1.1.1 security and rigor baseline: `check-code-vulns.mjs` (SQLi, command injection, path traversal, DOM XSS, unverified `jwt.decode`, CORS wildcard), SSRF-protected `check-headers.mjs`, `verify-findings.mjs` (`±3`-line drift tolerance + quote check), and `check-scope.mjs` (`git diff` scope lock + ephemeral test artifact ignore).
 
 ---
 
@@ -29,17 +66,19 @@ Most agent skills are prompts alone. devkit wraps its prompts in deterministic c
 - **No silent out-of-scope edits** — `check-scope.mjs` diffs your git working tree against `.devkit/scope.json` so agents cannot touch unrelated files or alter dependencies without approval.
 - **Zero npm supply-chain footprint** — Uses pure Node.js 18+ built-ins with `0` external dependencies, installing and scanning offline in milliseconds.
 
-### Verified Numbers
+### Tests & Benchmarks Cleared
 
 Tested locally on Windows with Node `v24.11.1`:
 
-| Check | Result | Command |
+| Check / Suite | Result | Command |
 | :--- | :--- | :--- |
-| Unit & integration suite | **89 pass**, 0 fail, 0 skipped | `node --test` |
-| 10-case scanner benchmark | **20/20** defect recall (`100%`), **5/5** clean, **0** false positives | `node evals/run-10-cases.mjs --assert-pass` |
-| Hard Mode trap cases | **10/10** pass (5 false-positive traps + 5 evasion/integrity traps) | `node --test evals/tests/hard-mode.test.mjs` |
-| Shared script sync | `inSync: true` | `node scripts/sync-shared.mjs --check` |
-| Repo self-scans (all 5 scripts) | **Exit 0** (`0` findings, `0` warnings) | Scanners on `.` |
+| Full automated suite (`17` `.test.mjs` files) | **91 pass**, 0 fail, 0 skipped | `node --test` |
+| 10-case scanner benchmark (`evals/`) | **20/20** defect recall (`100%`), **5/5** clean controls (`100%`), **0** false positives | `node evals/run-10-cases.mjs --assert-pass` |
+| Hard Mode trap suite (`evals/hard_mode/`) | **10/10** pass (`5` false-positive traps + `5` obfuscation/scope integrity traps) | `node --test evals/tests/hard-mode.test.mjs` |
+| Eval & grader test suite (`5` suites) | **28 pass**, 0 fail (`grade`, `hard-mode`, `regressions`, `run-10-cases`, `run-model-eval`) | `node --test evals/tests/*.test.mjs` |
+| Isolated skill & `SKILL.md` line-budget check | Pass (`every SKILL.md <= 100` lines, zero `shared/` leakage) | `node --test scripts/tests/isolated-skills.test.mjs` |
+| Shared script sync | `inSync: true` across all 4 skills | `node scripts/sync-shared.mjs --check` |
+| Repo self-scans (all 5 CLI scanners on `.`) | **Exit 0** (`0` findings, `0` warnings) | Scanners on `.` |
 
 ### Honest Scope & Current Limits
 
@@ -123,7 +162,7 @@ Scan ─▶ Findings ─▶ Scope Lock ─▶ STOP (you approve) ─▶ Fix ─�
 | :--- | :--- | :--- |
 | [`security-audit`](security-audit/) | `check-secrets.mjs`, `check-code-vulns.mjs`, `check-headers.mjs` | Exposed API keys & secrets, hardcoded fallbacks, `.env` leaks, command/SQL injection, path traversal, DOM XSS, unverified `jwt.decode`, wildcard CORS + credentials, SSRF-guarded HTTP header/COOP/cookie checks |
 | [`web-best-practices`](web-best-practices/) | `check-html.mjs` | Missing `<title>` or viewport, short meta descriptions, heading hierarchy/multiple `<h1>`s, missing landmarks, unlabeled form controls, missing image dimensions/`alt`, dead `#` links |
-| [`anti-slop-design`](anti-slop-design/) | `lint-design.mjs` | Literal colors outside `:root`/`@theme`, default purple/indigo gradients, AI font & copy tropes, 3-column icon grids, `transition: all`, root `overflow: hidden`, `width: 100vw`, `!important`, missing `:focus-visible` or `prefers-reduced-motion`, clickable `<div>`s |
+| [`anti-slop-design`](anti-slop-design/) | `lint-design.mjs` | Literal colors outside `:root`/`@theme`, default purple/indigo gradients, un-tokenized AI fonts (`Inter`/defaults), AI copy tropes, 3-column icon grids, `TEXT_WALL_CARD` prose-heavy cards, `transition: all`, root `overflow: hidden`, `width: 100vw`, `!important`, missing `:focus-visible` or `prefers-reduced-motion`, clickable `<div>`s; plus `11` art-direction & bento blueprints in [`database/`](anti-slop-design/database/) |
 | [`seo-audit`](seo-audit/) | `check-seo-files.mjs` | Missing or misconfigured `robots.txt` (`Disallow: /`, blocked AI bots) and `sitemap.xml` (`http://`, fragments, localhost URLs), missing canonicals/OG, `noindex`, broken JSON-LD, empty SPA shells, ignored `'use client'` Next.js metadata, missing `llms.txt` / vague AEO headings |
 
 - **Root router (`devkit`)** — [`SKILL.md`](SKILL.md) coordinates all four skills under shared state and one combined report.
