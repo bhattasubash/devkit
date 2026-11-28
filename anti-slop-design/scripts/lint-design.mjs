@@ -368,6 +368,7 @@ async function lintMarkupFile(filePath) {
         .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (m) => m.replace(/[^\n]/g, ' '))
     : content;
 
+  const hasFontTokens = /--font-(?:sans|body|heading|display)\s*:/i.test(content);
   const lines = content.split('\n');
   const visibleLines = visibleContent.split('\n');
 
@@ -375,10 +376,10 @@ async function lintMarkupFile(filePath) {
     const line = lines[i];
     const visLine = visibleLines[i] || '';
 
-    // Google Fonts loading default AI font families
+    // Google Fonts loading default AI font families unless paired with :root font tokens (Inter always flagged)
     if (/fonts\.googleapis\.com/i.test(line)) {
       const gfMatch = line.match(/family=(Inter|Poppins|Space\+Grotesk|Plus\+Jakarta\+Sans|DM\+Sans|Manrope|Sora|Outfit|Urbanist|General\+Sans|Satoshi|Geist)\b/i);
-      if (gfMatch) {
+      if (gfMatch && (!hasFontTokens || /^Inter$/i.test(gfMatch[1]))) {
         findings.push({
           id: nextId(),
           rule: 'AI_DEFAULT_FONT',
@@ -386,7 +387,7 @@ async function lintMarkupFile(filePath) {
           file: relFile(filePath),
           line: i + 1,
           quote: gfMatch[0],
-          fix: `Avoid defaulting to Google Font "${gfMatch[1].replace(/\+/g, ' ')}"; select an intentional brand typeface.`,
+          fix: `Tokenize typography via --font-heading / --font-body in :root and avoid defaulting directly to "${gfMatch[1].replace(/\+/g, ' ')}".`,
         });
       }
     }
