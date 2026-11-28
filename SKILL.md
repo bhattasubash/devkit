@@ -14,18 +14,18 @@ Orchestrate a unified audit and redesign pipeline across security, web platform 
 Run all four domain skills sequentially under a shared state, one combined report, and controlled approval gates.
 
 ## UI Generation & Redesign Pre-Check
-Before building new UI or redesigning slop pages: identify the business category in `anti-slop-design/database/INDEX.md`, ask the user **"What does 'premium' mean for your brand?"**, and follow either the matched domain blueprint or `anti-slop-design/references/art-direction-and-assets.md`.
+Before building new UI or redesigning slop pages: set **Brand vs Product** mode and **Variance / Motion / Density** dials (`anti-slop-design/references/art-direction-and-assets.md`), lookup `anti-slop-design/database/INDEX.md`, ask **"What does 'premium' mean for your brand?"**, and use `audit-browser.mjs` (or Playwright MCP) to inspect desktop/tablet/mobile visually.
 
 ## Modes
 - **Lite**: Runs Lite mode across all 4 skills sequentially. Max 3 files per step.
 - **Standard** (default): Runs deterministic scanners, consolidates candidate findings, generates unified fix plan.
-- **Full**: Comprehensive multi-tier security scan, deep-dive accessibility audit, design review, and full SEO crawl.
+- **Full**: Comprehensive multi-tier security scan, deep-dive accessibility audit, design/browser review, and full SEO crawl.
 
 ## Procedure
 1. Initialize shared state: `node shared/scripts/devkit-state.mjs init --skill devkit --mode <mode> --phases security,web,design,seo,plan,fix,verify,report`.
 2. Run Domain 1 (Security): `node security-audit/scripts/check-secrets.mjs .`, `node security-audit/scripts/check-code-vulns.mjs .`, and `node security-audit/scripts/check-headers.mjs <url>`. Record with `devkit-state.mjs record --evidence "<summary>"` and `advance`.
-3. Run Domain 2 (Web Standards): `node web-best-practices/scripts/check-html.mjs .`. Record evidence and `advance`.
-4. Run Domain 3 (Design Slop): `node anti-slop-design/scripts/lint-design.mjs .`. Record evidence and `advance`.
+3. Run Domain 2 (Web Standards): `node web-best-practices/scripts/check-html.mjs .` (and `node shared/scripts/audit-browser.mjs <target>` when HTML/URL is built). Record evidence and `advance`.
+4. Run Domain 3 (Design Slop): `node anti-slop-design/scripts/lint-design.mjs .` (plus `references/motion-rules.md` and `references/action-modes.md` for surgical polish). Record evidence and `advance`.
 5. Run Domain 4 (SEO & AEO): `node seo-audit/scripts/check-seo-files.mjs .`. Record evidence and `advance`.
 6. Synthesize all findings into `.devkit/reports/findings.json`, draft fix plan in `.devkit/scope.json`, and record plan evidence.
 7. Unified Plan Approval Gate:

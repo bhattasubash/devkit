@@ -8,11 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased] - 2026-11-28
 
 ### Added
-- **Design Database (`anti-slop-design/database/`, 11 files distilled from 73 visual references)**:
+- **Zero-Dependency Browser & Viewport Auditor (`shared/scripts/audit-browser.mjs`)**: Drives local Chrome/Chromium/Edge via CDP over Node `WebSocket` across `1440px`, `768px`, and `390px` viewports to catch `HORIZONTAL_OVERFLOW`, `CLIPPED_OR_OFFSCREEN`, `BROKEN_IMAGE`, `TOUCH_TARGET_TOO_SMALL` (`< 24×24px`), `HERO_H1_NOT_VISIBLE`, `TRANSPARENT_HEADER_COLLISION`, `COMPUTED_LOW_CONTRAST`, and `SVG_LABEL_COLLISION`, with `--screenshots` PNG capture (`shared/scripts/tests/audit-browser.test.mjs`).
+- **Motion, Color, Slop & UX Expansions**:
+  - `anti-slop-design/references/motion-rules.md` (asymmetric enter/exit timing, `scale(0.92–0.97)` pops, compositor-only rules, stagger caps, context lenses) and `anti-slop-design/references/action-modes.md` (`polish`, `extract`, `clarify`, `quieter`, `bolder`).
+  - `anti-slop-design/database/saas-app-workspace.md` (`Product / Cockpit Mode` blueprint) + optional `web-best-practices/references/ai-product-ux.md`.
+  - Extended `lint-design.mjs` with `LAYOUT_PROPERTY_TRANSITION`, `SCALE_ZERO_START`, `GRADIENT_TEXT_SLOP`, `AMBIENT_GLOW_ORB`, `NESTED_CARD_SLOP`, `SVG_HEIGHT_AUTO`, `RAW_SCROLL_LISTENER`, and un-tokenized `oklch()`/`oklab()`/`color-mix()` detection.
+- **Design Database (`anti-slop-design/database/`, 12 files)**:
   - Category index (`INDEX.md`) routing SaaS, agency, fintech, EdTech, healthcare, real estate, travel, UI vignette, and modular bento requests.
   - Domain blueprints: `b2b-crm-productivity-saas.md`, `social-collaboration-saas.md`, `creative-digital-agency.md`, `fintech-banking.md`, `education-edtech.md`, `healthcare-wellness.md`, `real-estate-proptech.md`, and `travel-hospitality.md`.
   - Component blueprints: `dashboard-ui-vignettes.md` (6 mini-UI window recipes + framing rules) and `bento-card-architecture.md` (exact 12-column row ratios, `20–24px` / `12–16px` nested radii, `24–28px` padding, whisper `1px` hairlines, copy ceiling, and 6 card interior archetypes distilled from 16 card-design training screens).
-- **Art-Direction & Asset-First Reference (`anti-slop-design/references/art-direction-and-assets.md`)**: Pre-build *"What does 'premium' mean?"* intake workflow, **Ink + Paper + Stages + Spots** token model, Vibe-to-Typography matrix, and image-first asset workflow.
+- **Art-Direction & Asset-First Reference (`anti-slop-design/references/art-direction-and-assets.md`)**: Pre-build **Brand vs. Product** mode, **Variance / Motion / Density** dials, 7 hero archetypes, inline voice modulation, 5-part style-locked asset prompt formula, and **Ink + Paper + Stages + Spots** token model.
+- **Token & Anti-Pattern Guides (`design-tokens.md`, `anti-patterns.md`, `review-prompt.md`)**: Codified OKLCH tinted neutrals, fluid `clamp()` display type, `minmax(0, 1fr)` grid safety, sticky header scrims, asymmetric motion tokens, and live viewport review checks.
 - **Linter Rules & Unit Tests (`anti-slop-design/scripts/lint-design.mjs`, `lint-design.test.mjs`)**: Added `TEXT_WALL_CARD` detection for prose-heavy cards lacking visual primitives and updated `AI_DEFAULT_FONT` to validate `:root` `--font-*` tokenization (bringing `node --test` to `91` passing tests).
 - **Before & After Visual Showcase (`README.md`, `docs/assets/`)**: Embedded ZoomSphere and Plumb before/after home hero screenshots and documented test suites and benchmark clears.
 

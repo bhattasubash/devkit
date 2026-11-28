@@ -37,8 +37,9 @@ Review [FILES] against these 5 criteria. Do not edit anything.
    - Alt text: every meaningful image has descriptive alt, decorative images have alt=""
    - Labels: every form input has a visible label (not placeholder-only)
 
-5. RESPONSIVE
-   Check at 360px, 768px, and 1280px wide. No horizontal scroll at any width. Hero visible without scrolling at 1280×800.
+5. LIVE BROWSER & RESPONSIVE EYES
+   Run `node anti-slop-design/scripts/audit-browser.mjs <file-or-url> --screenshots <dir>` (or inspect via Playwright MCP) at `1440px`, `768px`, and `390px` wide.
+   Verify: zero horizontal overflow (`scrollWidth <= expectedWidth`), zero clipped headings/cards, zero transparent fixed-header collisions on scroll, zero broken `<img>` (`naturalWidth > 0`), zero SVG label-vs-line collisions, hero H1 visible on initial paint, and computed WCAG AA contrast. Inspect captured screenshots directly.
 
 SCORING (at the end):
 
@@ -78,7 +79,7 @@ Verdict meanings:
 ## After the Review
 
 1. If verdict is **ship**: phase is complete. Update state.
-2. If verdict is **fix**: apply each listed fix (one change per fix), then run a single confirming re-review.
+2. If verdict is **fix**: apply surgical fixes using `references/action-modes.md` (`polish`, `extract`, `clarify`, `quieter`, or `bolder`), then run a single confirming re-review and `audit-browser.mjs`.
 3. If verdict is **rebuild**: return to the Direction phase (Full mode) or ask the user for design references (Quick mode).
 
 Maximum review rounds: 2. If the second review still says "rebuild," stop and ask the user for explicit direction.

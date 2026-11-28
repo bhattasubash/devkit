@@ -45,7 +45,11 @@ Side-by-side results from real landing page builds comparing baseline generation
 
 Improvements added across recent design-system and tooling iterations:
 
-- **Design Database (`anti-slop-design/database/`, 11 blueprints distilled from 73 real UI references)**:
+- **Zero-Dependency Browser Eyes (`shared/scripts/audit-browser.mjs`)**: Drives local Chrome/Chromium/Edge via CDP over built-in `WebSocket` across `1440px`, `768px`, and `390px` viewports to catch `HORIZONTAL_OVERFLOW` (including mobile zoom-out overflow), `CLIPPED_OR_OFFSCREEN`, `BROKEN_IMAGE`, `TOUCH_TARGET_TOO_SMALL`, `HERO_H1_NOT_VISIBLE`, `TRANSPARENT_HEADER_COLLISION`, `COMPUTED_LOW_CONTRAST`, and `SVG_LABEL_COLLISION`.
+- **Upgraded Art Direction, Motion, Cockpit Mode & Surgical Polish**:
+  - **Brand vs. Product Mode + 3 Calibration Dials** (`Variance`, `Motion`, `Density`) + 7 hero archetypes and 5-part style-locked asset prompts ([`art-direction-and-assets.md`](anti-slop-design/references/art-direction-and-assets.md)), plus dense [`saas-app-workspace.md`](anti-slop-design/database/saas-app-workspace.md) (`Cockpit Mode`) and optional [`ai-product-ux.md`](web-best-practices/references/ai-product-ux.md).
+  - **Motion Engineering & Surgical Action Modes**: [`motion-rules.md`](anti-slop-design/references/motion-rules.md) (asymmetric enter/exit timings, `scale(0.92–0.97)` pops, stagger caps), [`action-modes.md`](anti-slop-design/references/action-modes.md) (`polish`, `extract`, `clarify`, `quieter`, `bolder`), OKLCH tinted neutrals + `clamp()` fluid type ([`design-tokens.md`](anti-slop-design/references/design-tokens.md)), and extended `lint-design.mjs` rules (`LAYOUT_PROPERTY_TRANSITION`, `SCALE_ZERO_START`, `GRADIENT_TEXT_SLOP`, `AMBIENT_GLOW_ORB`, `NESTED_CARD_SLOP`, `SVG_HEIGHT_AUTO`, `RAW_SCROLL_LISTENER`).
+- **Design Database (`anti-slop-design/database/`, 12 blueprints)**:
   - Business lookup router ([`INDEX.md`](anti-slop-design/database/INDEX.md)) matching SaaS (`b2b-crm-productivity-saas.md`, `social-collaboration-saas.md`), agency (`creative-digital-agency.md`), fintech (`fintech-banking.md`), EdTech (`education-edtech.md`), healthcare (`healthcare-wellness.md`), real estate (`real-estate-proptech.md`), and travel (`travel-hospitality.md`).
   - **Modular Bento Grids & Interior Card Architecture** ([`bento-card-architecture.md`](anti-slop-design/database/bento-card-architecture.md), distilled from 16 card-design references): repeatable 12-column row ratios (`7+5`, `8+4`, `4+4+4`), exact geometry (`20–24px` outer radius, `12–16px` nested radius, `24–28px` padding, `16–20px` gap), whisper `1px` hairlines replacing nested heavy outlines, strict card copy ceiling (`2–5` word title + `0–1` line), and 6 interior graphic archetypes.
   - **Mini-UI Window Vignettes** ([`dashboard-ui-vignettes.md`](anti-slop-design/database/dashboard-ui-vignettes.md)): calendar grids, Kanban boards, chat + floating toolbars, inverted dark KPI anchors, booking matrices, and map popovers.
@@ -72,7 +76,7 @@ Tested locally on Windows with Node `v24.11.1`:
 
 | Check / Suite | Result | Command |
 | :--- | :--- | :--- |
-| Full automated suite (`17` `.test.mjs` files) | **91 pass**, 0 fail, 0 skipped | `node --test` |
+| Full automated suite (`18` `.test.mjs` files) | **95 pass**, 0 fail, 0 skipped | `node --test` |
 | 10-case scanner benchmark (`evals/`) | **20/20** defect recall (`100%`), **5/5** clean controls (`100%`), **0** false positives | `node evals/run-10-cases.mjs --assert-pass` |
 | Hard Mode trap suite (`evals/hard_mode/`) | **10/10** pass (`5` false-positive traps + `5` obfuscation/scope integrity traps) | `node --test evals/tests/hard-mode.test.mjs` |
 | Eval & grader test suite (`5` suites) | **28 pass**, 0 fail (`grade`, `hard-mode`, `regressions`, `run-10-cases`, `run-model-eval`) | `node --test evals/tests/*.test.mjs` |
@@ -162,7 +166,7 @@ Scan ─▶ Findings ─▶ Scope Lock ─▶ STOP (you approve) ─▶ Fix ─�
 | :--- | :--- | :--- |
 | [`security-audit`](security-audit/) | `check-secrets.mjs`, `check-code-vulns.mjs`, `check-headers.mjs` | Exposed API keys & secrets, hardcoded fallbacks, `.env` leaks, command/SQL injection, path traversal, DOM XSS, unverified `jwt.decode`, wildcard CORS + credentials, SSRF-guarded HTTP header/COOP/cookie checks |
 | [`web-best-practices`](web-best-practices/) | `check-html.mjs` | Missing `<title>` or viewport, short meta descriptions, heading hierarchy/multiple `<h1>`s, missing landmarks, unlabeled form controls, missing image dimensions/`alt`, dead `#` links |
-| [`anti-slop-design`](anti-slop-design/) | `lint-design.mjs` | Literal colors outside `:root`/`@theme`, default purple/indigo gradients, un-tokenized AI fonts (`Inter`/defaults), AI copy tropes, 3-column icon grids, `TEXT_WALL_CARD` prose-heavy cards, `transition: all`, root `overflow: hidden`, `width: 100vw`, `!important`, missing `:focus-visible` or `prefers-reduced-motion`, clickable `<div>`s; plus `11` art-direction & bento blueprints in [`database/`](anti-slop-design/database/) |
+| [`anti-slop-design`](anti-slop-design/) | `lint-design.mjs`, `audit-browser.mjs` | Literal colors (`#hex`/`rgb`/`oklch`) outside `:root`/`@theme`, default purple/indigo gradients, un-tokenized AI fonts, AI copy tropes, 3-column icon grids, `TEXT_WALL_CARD`, nested `.card`s, gradient text, ambient blur orbs, `transition: all` & layout transitions, `scale(0)` pops, raw scroll listeners, root `overflow: hidden`, `width: 100vw`, missing `:focus-visible` or `prefers-reduced-motion`, `<div onClick>`, `<svg height="auto">`, plus live multi-viewport overflow/contrast/touch-target checks and `12` design blueprints in [`database/`](anti-slop-design/database/) |
 | [`seo-audit`](seo-audit/) | `check-seo-files.mjs` | Missing or misconfigured `robots.txt` (`Disallow: /`, blocked AI bots) and `sitemap.xml` (`http://`, fragments, localhost URLs), missing canonicals/OG, `noindex`, broken JSON-LD, empty SPA shells, ignored `'use client'` Next.js metadata, missing `llms.txt` / vague AEO headings |
 
 - **Root router (`devkit`)** — [`SKILL.md`](SKILL.md) coordinates all four skills under shared state and one combined report.

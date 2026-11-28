@@ -29,6 +29,7 @@ Before generating or unslopping any landing page, **identify the user's business
 | **Travel planning, itinerary apps, hotels, flights, local discovery** | [travel-hospitality.md](travel-hospitality.md) | `Rediscover Joy of [Journey]` / `Book [Hotels] Online` | Sweeping vector S-ribbons weaving behind tilted travel photos + iPhone, inline icon in H1, monoline cityscape + tabbed search bar |
 | **Modular bento grids, feature cards, template cards, pricing tiers** | [bento-card-architecture.md](bento-card-architecture.md) | `2–5` word title + `0–1` short line (`<= 12` words) | `20–24px` outer radius, `24–28px` padding, `16–20px` bento gap, pastel + dark-anchor surfaces, whisper `1px` hairlines, edge-cropped UI & full-bleed charts |
 | **Any embedded mini-UI inside a landing page (calendars, Kanban, chat, maps, charts)** | [dashboard-ui-vignettes.md](dashboard-ui-vignettes.md) | Real domain titles, plausible metrics, micro status chips (`Approved`, `In review`) | Cropped `1px`-hairline app windows, tilted micro-cards, full-bleed SVG area waves, edge-cropped boards, realistic avatars |
+| **Product / App workspace, admin console, issue tracker, dense dashboard (`Cockpit Mode`)** | [saas-app-workspace.md](saas-app-workspace.md) | Actionable view headers + terse row/badge status (`2–4` words) | `220–248px` rail + sticky scrim bar, `1px` `divide-y` structural rows (zero card bloat), `tabular-nums`, inline `<kbd>` hints, all 5 data states |
 
 ---
 

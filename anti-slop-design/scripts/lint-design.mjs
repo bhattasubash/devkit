@@ -205,20 +205,24 @@ function lintCssContent(content, filePath, lineOffset = 0) {
       });
     }
 
-    // B. Literal colors outside :root/@theme (ignore SVG url(#id) fragment references)
+    // B. Literal colors outside :root/@theme (ignore SVG url(#id) fragment references and tokenized color-mix/light-dark using var(--*))
     if (!inRootOrTheme && !isComment) {
       const lineWithoutUrlIds = cleanLine.replace(/\burl\s*\(\s*['"]?#[^)]+['"]?\s*\)/gi, 'url()');
-      const colorMatch = lineWithoutUrlIds.match(/(?<![\w-])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![\w-])|\b(?:rgb|rgba|hsl|hsla)\s*\([^)]+\)/);
+      const colorMatch = lineWithoutUrlIds.match(/(?<![\w-])#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![\w-])|\b(?:rgb|rgba|hsl|hsla|oklch|oklab|lch|lab|color-mix|light-dark)\s*\([^)]+\)/);
       if (colorMatch) {
-        findings.push({
-          id: nextId(),
-          rule: 'LITERAL_COLOR',
-          severity: 'high',
-          file: relFile(filePath),
-          line: lineNum,
-          quote: colorMatch[0],
-          fix: 'Replace literal color with a CSS variable token defined in :root (e.g. var(--color-brand-500)).',
-        });
+        const matched = colorMatch[0];
+        const isTokenizedWrapper = /^(?:color-mix|light-dark)\s*\(/i.test(matched) && /\bvar\(--/i.test(matched) && !/(?<![\w-])#(?:[0-9a-fA-F]{3,8})|\b(?:rgb|rgba|hsl|hsla|oklch|oklab|lch|lab)\s*\(/i.test(matched);
+        if (!isTokenizedWrapper) {
+          findings.push({
+            id: nextId(),
+            rule: 'LITERAL_COLOR',
+            severity: 'high',
+            file: relFile(filePath),
+            line: lineNum,
+            quote: matched,
+            fix: 'Replace literal color with a CSS variable token defined in :root (e.g. var(--color-brand-500)).',
+          });
+        }
       }
     }
 
@@ -238,7 +242,7 @@ function lintCssContent(content, filePath, lineOffset = 0) {
       }
     }
 
-    // D. transition: all
+    // D. transition: all and layout-property transitions
     if (!isComment && /transition\s*:\s*all\b/i.test(cleanLine)) {
       const match = cleanLine.match(/transition\s*:\s*all\b/i);
       findings.push({
@@ -249,6 +253,44 @@ function lintCssContent(content, filePath, lineOffset = 0) {
         line: lineNum,
         quote: match[0],
         fix: 'Never transition "all". Specify explicit properties (e.g. "transition: transform 150ms ease-out, opacity 150ms ease-out").',
+      });
+    } else if (!inReducedMotion && !isComment && /\btransition(?:-property)?\s*:[^;]*\b(?:width|height|top|left|right|bottom|margin|padding)\b/i.test(cleanLine)) {
+      const match = cleanLine.match(/\btransition(?:-property)?\s*:[^;]*\b(?:width|height|top|left|right|bottom|margin|padding)\b/i);
+      findings.push({
+        id: nextId(),
+        rule: 'LAYOUT_PROPERTY_TRANSITION',
+        severity: 'medium',
+        file: relFile(filePath),
+        line: lineNum,
+        quote: match[0].trim().slice(0, 100),
+        fix: 'Avoid transitioning layout properties (width/height/top/left/margin/padding). Animate compositor properties (transform, opacity) for 60fps.',
+      });
+    }
+
+    // D2. scale(0) entry/exit starts (animate-skill / design-motion-principles rule)
+    if (!inReducedMotion && !isComment && /\bscale(?:3d)?\s*\(\s*0(?:\s*,|\s*\))/i.test(cleanLine)) {
+      const match = cleanLine.match(/\bscale(?:3d)?\s*\(\s*0(?:\s*,|\s*\))/i);
+      findings.push({
+        id: nextId(),
+        rule: 'SCALE_ZERO_START',
+        severity: 'medium',
+        file: relFile(filePath),
+        line: lineNum,
+        quote: match[0],
+        fix: 'Avoid scaling UI elements from scale(0). Start popovers/modals from scale(0.92)–scale(0.97) combined with opacity.',
+      });
+    }
+
+    // D3. Gradient-clipped display text slop
+    if (!isComment && /(?:-webkit-)?background-clip\s*:\s*text\b/i.test(cleanLine)) {
+      findings.push({
+        id: nextId(),
+        rule: 'GRADIENT_TEXT_SLOP',
+        severity: 'medium',
+        file: relFile(filePath),
+        line: lineNum,
+        quote: cleanTrimmed.slice(0, 100),
+        fix: 'Replace generic gradient-clipped hero text with solid high-contrast ink or a single intentional italic/color accent.',
       });
     }
 
@@ -473,6 +515,76 @@ async function lintMarkupFile(filePath) {
         fix: 'Replace generic AI marketing clichés with specific, concrete product language.',
       });
     }
+
+    // Gradient text Tailwind slop
+    if (/\bbg-clip-text\b/.test(line) && /\btext-transparent\b/.test(line)) {
+      findings.push({
+        id: nextId(),
+        rule: 'GRADIENT_TEXT_SLOP',
+        severity: 'medium',
+        file: relFile(filePath),
+        line: i + 1,
+        quote: line.trim().slice(0, 100),
+        fix: 'Replace generic Tailwind gradient-clipped text with high-contrast solid ink or italic/color highlight.',
+      });
+    }
+
+    // Ambient glowing radial blur orbs
+    if ((/\bblur-(?:2xl|3xl)\b/.test(line) && /\brounded-full\b/.test(line)) || /\bscale-0\b/.test(line)) {
+      const isScaleZero = /\bscale-0\b/.test(line);
+      findings.push({
+        id: nextId(),
+        rule: isScaleZero ? 'SCALE_ZERO_START' : 'AMBIENT_GLOW_ORB',
+        severity: 'medium',
+        file: relFile(filePath),
+        line: i + 1,
+        quote: line.trim().slice(0, 100),
+        fix: isScaleZero
+          ? 'Avoid Tailwind scale-0 start states on UI overlays; start from scale-95 with opacity-0.'
+          : 'Remove decorative blurred ambient glow orbs; use intentional paper/stage tone or real photography.',
+      });
+    }
+
+    // Invalid SVG height="auto"
+    if (/<svg\b[^>]*\bheight\s*=\s*["']auto["']/i.test(line)) {
+      findings.push({
+        id: nextId(),
+        rule: 'SVG_HEIGHT_AUTO',
+        severity: 'low',
+        file: relFile(filePath),
+        line: i + 1,
+        quote: line.trim().slice(0, 100),
+        fix: 'Use explicit numeric height or viewBox + CSS height: auto instead of invalid HTML attribute height="auto" on <svg>.',
+      });
+    }
+
+    // Raw window scroll listener driving manual animation state
+    if (/window\.addEventListener\s*\(\s*['"]scroll['"]/.test(line)) {
+      findings.push({
+        id: nextId(),
+        rule: 'RAW_SCROLL_LISTENER',
+        severity: 'medium',
+        file: relFile(filePath),
+        line: i + 1,
+        quote: line.trim().slice(0, 100),
+        fix: 'Avoid raw window scroll listeners for UI motion; use CSS animation-timeline: view() or IntersectionObserver.',
+      });
+    }
+  }
+
+  // Nested cards inside cards (exact class token "card" inside "card", ignoring bento-card / float-card compounds)
+  const nestedCardRe = /<(?:div|article|section)\b[^>]*class(?:Name)?=["'][^"']*(?<![-\w])card(?![-\w])[^"']*["'][^>]*>(?:(?!<\/(?:div|article|section)>).)*?<(?:div|article|section)\b[^>]*class(?:Name)?=["'][^"']*(?<![-\w])card(?![-\w])[^"']*["']/is;
+  const nestedMatch = visibleContent.match(nestedCardRe);
+  if (nestedMatch) {
+    findings.push({
+      id: nextId(),
+      rule: 'NESTED_CARD_SLOP',
+      severity: 'medium',
+      file: relFile(filePath),
+      line: lineNumberAt(visibleContent, nestedMatch.index),
+      quote: nestedMatch[0].split(/\r?\n/)[0].trim().slice(0, 80),
+      fix: 'Flatten nested card-inside-card containers; use spacing, whisper 1px hairlines, or tinted sub-bands instead.',
+    });
   }
 
   // <div onClick> without button role (supports multi-line JSX/HTML tags)
