@@ -10,15 +10,15 @@ Every visual value that repeats must live in a declared CSS custom property. No 
 
 | Category | Token Pattern | Example | Rule |
 |----------|--------------|---------|------|
-| **Neutrals** | `--color-neutral-{step}` | `--color-neutral-50` through `--color-neutral-950` | 11 steps: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950. Light mode body background: 50. Dark mode body background: 900 or 950. |
-| **Brand** | `--color-brand-{step}` | `--color-brand-500` | At least 3 steps (light, base, dark). Used for primary buttons, active states, links. |
-| **Accent** | `--color-accent-{step}` | `--color-accent-500` | 1 accent color. Used sparingly for secondary actions, highlights. |
+| **Neutrals & Ink** | `--color-neutral-{step}` / `--color-ink` | `--color-neutral-50` .. `950`, `--color-ink: #141414` | Light mode paper: 50 (or warm cream `#F6F3EA`). Dark mode paper: 900/950. Ink passes 4.5:1+ over all paper and pastel stage tints. |
+| **Brand & Stages** | `--color-brand-{step}`, `--color-stage-{name}` | `--color-brand-500`, `--color-stage-lilac: #C48BFF` | Primary brand steps + 2–4 soft pastel/contrast section stage tokens (`lilac`, `blush`, `butter`, `mint`) to carry visual mood cleanly. |
+| **Spots** | `--color-spot-{name}` | `--color-spot-yellow: #F6DC6B`, `--color-spot-coral` | 2–4 vibrant spot colors reserved strictly for custom SVG art, 1 keyword marker pill, and status indicators (never random body text). |
 | **Semantic** | `--color-{name}` | `--color-success`, `--color-warning`, `--color-danger`, `--color-info` | 4 semantic colors. Each with a background tint variant (`--color-success-bg`). |
-| **Typography** | `--font-{role}` | `--font-body`, `--font-heading`, `--font-mono` | Maximum 2 families (3 only if mono is needed). Body ≥ 16px. |
+| **Typography** | `--font-{role}` | `--font-body`, `--font-heading`, `--font-mono` | Match vibe per `references/art-direction-and-assets.md` (e.g. `Plus Jakarta Sans`/`Outfit` for playful SaaS, `Instrument Serif`+`Instrument Sans` for editorial). Body ≥ 16px. |
 | **Type Scale** | `--text-{size}` | `--text-xs` through `--text-4xl` | Scale: 12, 14, 16, 20, 24, 32, 48. Line-height: 1.5 for body, 1.2 for headings. |
-| **Spacing** | `--space-{size}` | `--space-1` through `--space-16` | Based on 4px or 8px unit. Only multiples: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. |
-| **Radius** | `--radius-{size}` | `--radius-sm`, `--radius-md`, `--radius-lg` | Maximum 3 values. Apply consistently per nesting level. |
-| **Shadow** | `--shadow-{level}` | `--shadow-sm`, `--shadow-lg` | Maximum 2 levels. Subtle for cards, elevated for modals/dropdowns. |
+| **Spacing** | `--space-{size}` | `--space-1` through `--space-16` | Based on 4px or 8px unit. Standard card padding `24px–28px`, bento grid gap `16px–20px`, section vertical margin `64px–96px`. |
+| **Radius** | `--radius-{size}` | `--radius-sm` through `--radius-card` | Bento outer card `20px–24px`, nested inner UI panel `12px–16px` (`outer - padding`), floating micro-tile `8px–10px`, pills `9999px`. |
+| **Shadow** | `--shadow-{level}` | `--shadow-sm`, `--shadow-lg` | Subtle whisper shadow on tinted cards (`0 2px 10px rgb(... / 0.04)`), elevated float on tilted/cropped inner UI (`0 12px 28px rgb(... / 0.08)`). |
 | **Motion** | `--duration-{speed}`, `--ease-{type}` | `--duration-fast: 150ms`, `--duration-normal: 250ms`, `--ease-out` | ease-out for enters, ease-in for exits. Always pair with `prefers-reduced-motion` fallback. |
 
 ---
