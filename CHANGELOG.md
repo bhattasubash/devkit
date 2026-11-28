@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-11-28
+
+### Added
+- **Design Database (`anti-slop-design/database/`, 11 files distilled from 73 visual references)**:
+  - Category index (`INDEX.md`) routing SaaS, agency, fintech, EdTech, healthcare, real estate, travel, UI vignette, and modular bento requests.
+  - Domain blueprints: `b2b-crm-productivity-saas.md`, `social-collaboration-saas.md`, `creative-digital-agency.md`, `fintech-banking.md`, `education-edtech.md`, `healthcare-wellness.md`, `real-estate-proptech.md`, and `travel-hospitality.md`.
+  - Component blueprints: `dashboard-ui-vignettes.md` (6 mini-UI window recipes + framing rules) and `bento-card-architecture.md` (exact 12-column row ratios, `20–24px` / `12–16px` nested radii, `24–28px` padding, whisper `1px` hairlines, copy ceiling, and 6 card interior archetypes distilled from 16 card-design training screens).
+- **Art-Direction & Asset-First Reference (`anti-slop-design/references/art-direction-and-assets.md`)**: Pre-build *"What does 'premium' mean?"* intake workflow, **Ink + Paper + Stages + Spots** token model, Vibe-to-Typography matrix, and image-first asset workflow.
+- **Linter Rules & Unit Tests (`anti-slop-design/scripts/lint-design.mjs`, `lint-design.test.mjs`)**: Added `TEXT_WALL_CARD` detection for prose-heavy cards lacking visual primitives and updated `AI_DEFAULT_FONT` to validate `:root` `--font-*` tokenization (bringing `node --test` to `91` passing tests).
+- **Before & After Visual Showcase (`README.md`, `docs/assets/`)**: Embedded ZoomSphere and Plumb before/after home hero screenshots and documented test suites and benchmark clears.
+
+### Changed
+- **Skill Intake Routing (`SKILL.md`, `anti-slop-design/SKILL.md`)**: Integrated design database lookup, asset-first workflow, and bento card interior discipline into pre-build intake while staying under the 100-line `SKILL.md` budget.
+- **Token & Anti-Pattern Guides (`design-tokens.md`, `anti-patterns.md`)**: Codified Ink/Paper/Stage/Spot tokens, whisper `1px` hairlines vs. nested wireframe boxes, exact bento spacing/radii, and interior card craft rules.
+
 ## [1.1.1] - 2026-11-25
 
 ### Added

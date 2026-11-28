@@ -368,6 +368,7 @@ async function lintMarkupFile(filePath) {
         .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (m) => m.replace(/[^\n]/g, ' '))
     : content;
 
+  const hasFontTokens = /--font-(?:sans|body|heading|display)\s*:/i.test(content);
   const lines = content.split('\n');
   const visibleLines = visibleContent.split('\n');
 
@@ -375,10 +376,10 @@ async function lintMarkupFile(filePath) {
     const line = lines[i];
     const visLine = visibleLines[i] || '';
 
-    // Google Fonts loading default AI font families
+    // Google Fonts loading default AI font families unless paired with :root font tokens (Inter always flagged)
     if (/fonts\.googleapis\.com/i.test(line)) {
       const gfMatch = line.match(/family=(Inter|Poppins|Space\+Grotesk|Plus\+Jakarta\+Sans|DM\+Sans|Manrope|Sora|Outfit|Urbanist|General\+Sans|Satoshi|Geist)\b/i);
-      if (gfMatch) {
+      if (gfMatch && (!hasFontTokens || /^Inter$/i.test(gfMatch[1]))) {
         findings.push({
           id: nextId(),
           rule: 'AI_DEFAULT_FONT',
@@ -386,7 +387,7 @@ async function lintMarkupFile(filePath) {
           file: relFile(filePath),
           line: i + 1,
           quote: gfMatch[0],
-          fix: `Avoid defaulting to Google Font "${gfMatch[1].replace(/\+/g, ' ')}"; select an intentional brand typeface.`,
+          fix: `Tokenize typography via --font-heading / --font-body in :root and avoid defaulting directly to "${gfMatch[1].replace(/\+/g, ' ')}".`,
         });
       }
     }
@@ -509,6 +510,25 @@ async function lintMarkupFile(filePath) {
       quote: (anchorMatch ? anchorMatch[0].split('\n')[0] : '3-column icon card grid').slice(0, 80),
       fix: 'Replace generic 3-column icon-card grids and decorative emoji icons with an authentic layout tailored to the content.',
     });
+  }
+
+  // Text-wall interior cards: cards/tiles/blueprints/tiers with >= 3 text lines (<p>/<li>) and zero graphic primitives
+  const uiCardMatches = visibleContent.matchAll(/<(?:div|article)\b[^>]*class(?:Name)?=["'][^"']*\b(?:card|tile|vignette-tile|blueprint-item|tier-box|output-sheet)\b[^"']*["'][^>]*>[\s\S]*?<\/(?:div|article)>/gi);
+  for (const cm of uiCardMatches) {
+    const block = cm[0];
+    const proseItems = [...block.matchAll(/<(?:p|li)\b[^>]*>[\s\S]*?<\/(?:p|li)>/gi)];
+    const hasGraphicPrimitive = /<(?:svg|meter|progress|canvas)\b|\b(?:chart|spark|wave|waveform|meter|gauge|bar|day-grid|slot-grid|wireframe|capacity-track)\b/i.test(block);
+    if (proseItems.length >= 3 && !hasGraphicPrimitive) {
+      findings.push({
+        id: nextId(),
+        rule: 'TEXT_WALL_CARD',
+        severity: 'medium',
+        file: relFile(filePath),
+        line: lineNumberAt(visibleContent, cm.index),
+        quote: block.split(/\r?\n/)[0].replace(/\s+/g, ' ').trim().slice(0, 80),
+        fix: 'Cut stacked prose/bullet lines inside cards; add tinted inner bands, mini charts/waveforms, multi-day grids, or capacity meters.',
+      });
+    }
   }
 }
 

@@ -1,8 +1,8 @@
 ---
 name: anti-slop-design
 description: >
-  Audits and eliminates AI-generated design slop, enforces design token discipline, and checks UI states.
-  Trigger phrases: "anti-slop", "design review", "audit design", "fix ai slop", "make it look human", "design tokens", "ui polish".
+  Audits/eliminates AI design slop, enforces token discipline, and art-directs domain-matched UI from the design database.
+  Trigger phrases: "anti-slop", "design review", "audit design", "fix ai slop", "make it look human", "design tokens", "ui polish", "build landing page", "premium ui".
   Direct invocation: /anti-slop-design, /anti-slop-design lite, /anti-slop-design full.
   Do NOT trigger on: backend APIs, database models, CLI tools, or non-visual application logic.
 ---
@@ -10,19 +10,24 @@ description: >
 # Anti-Slop Design
 
 ## Purpose
-Eliminate generic AI visual tells, enforce disciplined design tokens, and audit interactive component states.
-Ensure typography, color harmony, layout breathing room, and motions feel intentional rather than synthesized.
+Eliminate generic AI visual tells and build world-class, art-directed interfaces anchored in custom graphic assets, tonal surfaces, vibe-matched typography, and disciplined `:root` tokens rather than plain text-and-card stacks.
 
 ## Modes
 - **Lite**: For fast models. Scans single views with `lint-design.mjs` and checks token discipline. Max 3 files per step.
-- **Standard** (default): Scan with `lint-design.mjs`, review anti-patterns and tokens, plan fixes, enforce scope, verify.
-- **Full**: Visual identity inventory, 2 distinct directions in words, full `:root` token mapping, and fresh review.
+- **Standard** (default): Scan with `lint-design.mjs`, route design direction via `database/INDEX.md`, plan fixes, enforce scope, verify.
+- **Full**: Business intake, database/art-direction match, 2 distinct directions, bespoke SVG/mini-UI assets, full `:root` tokens, fresh review.
+
+## Pre-Build Intake & Database Routing (Build or Redesign)
+1. **Ask Before Building**: Ask what **"premium"** means for this brand (visual mood + real asset style). Never default to text-and-card stacks or hand-coded SVG/CSS fake artwork.
+2. **Lookup Domain**: Check `database/INDEX.md`: adapt the matching `database/<category>.md` blueprint + `database/bento-card-architecture.md` OR follow `references/art-direction-and-assets.md`.
+3. **Generate Real Assets First**: Before writing HTML/CSS, generate or gather all hero artwork, character spots, portraits, and card photography as image files (`./assets/*.png|webp`) via `image-generator`, then embed with `<img>`. Reserve inline `<svg>` strictly for small (`<= 24px`) UI icons, logos, and data charts/waveforms.
+4. **Visual Interiors, Not Text-Wall Cards**: Follow `database/bento-card-architecture.md`: cut card text to `1` short title (`2–5` words) + `0–1` line (`<= 12` words); use `20–24px` tinted/dark-anchor cards, `24–28px` padding, whisper `1px` hairlines (never nested heavy black boxes), and 1 focal graphic (edge-cropped UI window, tilted floating micro-tiles, full-bleed SVG area wave, progress ring, or rounded `<img>`).
 
 ## Procedure
 1. Initialize state: `node anti-slop-design/scripts/devkit-state.mjs init --skill anti-slop-design --mode <mode>` (record inventory via `devkit-state.mjs record --evidence "<files>"` and `advance`).
 2. Run scanner: `node anti-slop-design/scripts/lint-design.mjs .` and record scan evidence before `advance`.
-3. Check rules: Load `references/anti-patterns.md`, `references/design-tokens.md`, and `references/component-states.md`.
-4. Draft fix plan, write `.devkit/scope.json` (`allowed_files`, `allow_dependency_changes: false`), and run `devkit-state.mjs record --evidence "<plan>"`.
+3. Check rules: Load `references/anti-patterns.md`, `references/design-tokens.md`, `references/art-direction-and-assets.md`, and `references/component-states.md`.
+4. Draft fix/design plan, write `.devkit/scope.json` (`allowed_files`, `allow_dependency_changes: false`), and run `devkit-state.mjs record --evidence "<plan>"`.
 5. Approval Gate:
    STOP. Reply 'approve' to continue, or tell me what to change. Do not continue until the user replies in this chat.
 6. After approval, run `node anti-slop-design/scripts/devkit-state.mjs approve --phase plan` and `advance`. Apply fixes, then record & `advance`.
