@@ -511,6 +511,25 @@ async function lintMarkupFile(filePath) {
       fix: 'Replace generic 3-column icon-card grids and decorative emoji icons with an authentic layout tailored to the content.',
     });
   }
+
+  // Text-wall interior cards: cards/tiles/blueprints/tiers with >= 3 text lines (<p>/<li>) and zero graphic primitives
+  const uiCardMatches = visibleContent.matchAll(/<(?:div|article)\b[^>]*class(?:Name)?=["'][^"']*\b(?:card|tile|vignette-tile|blueprint-item|tier-box|output-sheet)\b[^"']*["'][^>]*>[\s\S]*?<\/(?:div|article)>/gi);
+  for (const cm of uiCardMatches) {
+    const block = cm[0];
+    const proseItems = [...block.matchAll(/<(?:p|li)\b[^>]*>[\s\S]*?<\/(?:p|li)>/gi)];
+    const hasGraphicPrimitive = /<(?:svg|meter|progress|canvas)\b|\b(?:chart|spark|wave|waveform|meter|gauge|bar|day-grid|slot-grid|wireframe|capacity-track)\b/i.test(block);
+    if (proseItems.length >= 3 && !hasGraphicPrimitive) {
+      findings.push({
+        id: nextId(),
+        rule: 'TEXT_WALL_CARD',
+        severity: 'medium',
+        file: relFile(filePath),
+        line: lineNumberAt(visibleContent, cm.index),
+        quote: block.split(/\r?\n/)[0].replace(/\s+/g, ' ').trim().slice(0, 80),
+        fix: 'Cut stacked prose/bullet lines inside cards; add tinted inner bands, mini charts/waveforms, multi-day grids, or capacity meters.',
+      });
+    }
+  }
 }
 
 async function scanFile(filePath) {

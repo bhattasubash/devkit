@@ -190,3 +190,28 @@ test('Allows tokenized Plus Jakarta Sans via Google Fonts when --font-* tokens e
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('Flags text-wall interior cards lacking visual graphic primitives', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'lint-text-wall-'));
+  try {
+    const file = join(dir, 'cards.html');
+    await writeFile(file, `<!doctype html>
+<html lang="en">
+<body>
+  <article class="blueprint-item">
+    <h3>Workflow Card</h3>
+    <p>First long descriptive text line.</p>
+    <p>Second explanatory text line.</p>
+    <p>Third text line with no visual graphic.</p>
+  </article>
+</body>
+</html>`, 'utf-8');
+
+    const res = runLinter(file);
+    assert.equal(res.exitCode, 1);
+    const rulesFound = new Set(res.data.findings.map((f) => f.rule));
+    assert.ok(rulesFound.has('TEXT_WALL_CARD'), 'Should detect TEXT_WALL_CARD when card has 3+ text items and no visual primitives');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
