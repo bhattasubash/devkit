@@ -10,9 +10,9 @@ Walk every table during the **Audit** phase. For each pattern found, record: fil
 |-----------------|-------------------|---------------------|----------|
 | Harsh or decorative gradients, gradient backgrounds | One flat background color from your token set. | A gradient that carries meaning: a data scale, a brand signature, or a deliberate design decision documented in `DESIGN.md`. | Reflex |
 | Pure white (`#fff`, `#ffffff`) backgrounds | A slightly tinted neutral (`--color-neutral-50`). | When contrast requirements or brand guidelines specifically call for pure white. State the reason. | Reflex |
-| Rainbow coloring, neon accents without purpose | One brand color + one accent from the token set. | Neon only when the brand identity is built around it (gaming, nightlife). Document in `DESIGN.md`. | Reflex |
-| Generic pastel palettes, the purple-and-black AI default | A palette derived from a real reference or the brand's meaning. No default AI color schemes. | Never acceptable as a default. | Floor |
-| Many color shades and opacities scattered through CSS | A small token set: ~9 neutrals (50–950), brand, accent, semantic (success, warning, danger, info). All in `:root`. | Never. All colors go through tokens. | Floor |
+| Rainbow coloring, neon accents without purpose | Use **Ink + Paper + 2–4 Pastel Stage Tints + Spot Fills** from `:root` tokens. | Multi-color spots are intentional inside custom SVG illustrations and 1 hero keyword highlight, grounded by dark ink (`#141414`). | Reflex |
+| Generic pastel palettes, the purple-and-black AI default | A palette derived from the matching `database/*.md` blueprint or the brand's real world. No default AI color schemes. | Never acceptable as a default. | Floor |
+| Many color shades and opacities scattered through CSS | Declare Paper, Ink, Stage, and Semantic tokens cleanly inside `:root`. Zero un-tokenized literal `#hex`/`rgb()` scattered outside `:root`. | Never. All colors go through tokens. | Floor |
 | Excessive drop shadows, liquid-glass/glassmorphism everywhere | Two shadow levels max (`--shadow-sm`, `--shadow-lg`). Glass effect on at most one element that earns it. | Glass on a single hero card when the brand is about transparency/openness. Document the reason. | Reflex |
 
 ---
@@ -21,7 +21,7 @@ Walk every table during the **Audit** phase. For each pattern found, record: fil
 
 | Pattern to Avoid | What to Do Instead | When It's Acceptable | Severity |
 |-----------------|-------------------|---------------------|----------|
-| Inter, Geist, or Space Grotesk chosen by habit | A typeface chosen to match the brand. These fonts are fine — when chosen deliberately with a stated reason. | When the font is intentionally chosen for the brand and documented. | Reflex |
+| Inter, Geist, or Space Grotesk chosen by habit | Match font geometry to the brand vibe per `art-direction-and-assets.md` (`Plus Jakarta Sans`/`Outfit` for playful SaaS, `Instrument Serif` for editorial). Always tokenize in `:root`. | Intentional vibe-matched pairing declared in `:root`. | Reflex |
 | Trending display fonts (Instrument Serif, etc.) | A type pairing drawn from your references or brand guidelines. | When the display font is a deliberate brand choice, not a trend follow. | Reflex |
 | Excessive italics, negative kerning, mono font overuse | Italics for emphasis only. Mono only for code. Normal kerning. Each treatment has one job. | Mono as the primary face only for developer tools. | Reflex |
 | ALL CAPS subtitles, eyebrow labels above every heading, tracked small caps | Sentence case or lowercase. Labels in the body face, one step smaller. An eyebrow only where it adds information the heading doesn't. | A single ALL CAPS label (e.g., a category tag) where information hierarchy demands it. State which one and why. | Reflex |
@@ -38,9 +38,11 @@ Walk every table during the **Audit** phase. For each pattern found, record: fil
 | Generic bento grids | A grid shaped by your real content, not a template grid filled with content. | A data dashboard where bento layout serves information density. | Reflex |
 | Standard 3-tier pricing section with Good/Better/Best | A price layout that follows your real plans, which may be one plan or two. | When you actually have 3 plans. But style it your way, not the AI default. | Reflex |
 | Borders and dividers around everything | Space and alignment to group related items. A border only to separate genuinely distinct regions. | A data table where borders aid readability. | Reflex |
-| Tags, pills, and badges on every item | Plain text labels. A status chip only for a real state (active, pending, error). | A content management UI where status indicators are functional. | Reflex |
-| Excessive soft corner radii, squircles on everything | One or two radius values from your token set (`--radius-sm`, `--radius-md`). Apply consistently. | Never more than 3 radius values in one project. | Reflex |
-| Over-detailed UI mockups and wireframes | Show the one screen or flow that proves the point. | Never. Show the real product, not a mockup of it. | Finish |
+| Tags, pills, and badges on every item | Plain labels for clutter, or **1 intentional marker pill** (`#Collaborative`) per section/hero for hierarchy. | Functional status chips inside UI vignettes or 1 signature keyword/section tag. | Reflex |
+| Excessive soft corner radii, squircles on everything | Use consistent scale tokens (`--radius-sm`, `--radius-md`, `--radius-lg`, or `9999px` pill CTAs paired with crisp ink outlines). | Apply consistently across siblings. | Reflex |
+| Generic empty wireframes, text-and-card walls, or coded SVG doodle illustrations | Generate real image assets FIRST (`./assets/*.png|webp`) via `image-generator`, then embed into **Art-Directed Mini-UI Vignettes** inside colored stages. Reserve inline `<svg>` strictly for tiny (`<= 24px`) UI icons. | Never ship text-and-card walls or coded geometric SVG fake characters/photos. | Floor |
+| Text-wall interior cards (`>= 3` stacked prose/bullet lines inside UI, blueprint, or pricing cards with no visual graphics) | Cut interior prose by 50%. Replace text lines with tinted inner sub-bands, mini charts/waveforms, multi-day pill grids, capacity meters, color-coded chips, and `<img>` thumbnails. | Long-form legal or FAQ prose disclosures. | Floor |
+| Heavy wireframe borders on every nested box/pill inside cards | Style cards with soft tinted/dark surfaces (`20–24px` radius), `24–28px` padding, whisper hairlines (`1px` at `6–8%` opacity), soft neutral shadows, and 1 focal edge-cropped graphic or chart. | Explicit 3:1 control borders on form inputs and outline buttons. | Reflex |
 
 ---
 
