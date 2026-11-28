@@ -10,8 +10,11 @@ description: >
 # Devkit Master Audit
 
 ## Purpose
-Orchestrate a unified audit pipeline across security, web platform standards, design slop, and SEO.
+Orchestrate a unified audit and redesign pipeline across security, web platform standards, art-directed anti-slop design, and SEO.
 Run all four domain skills sequentially under a shared state, one combined report, and controlled approval gates.
+
+## UI Generation & Redesign Pre-Check
+Before building new UI or redesigning slop pages: identify the business category in `anti-slop-design/database/INDEX.md`, ask the user **"What does 'premium' mean for your brand?"**, and follow either the matched domain blueprint or `anti-slop-design/references/art-direction-and-assets.md`.
 
 ## Modes
 - **Lite**: Runs Lite mode across all 4 skills sequentially. Max 3 files per step.
