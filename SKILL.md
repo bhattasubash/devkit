@@ -17,7 +17,7 @@ Run all four domain skills sequentially under a shared state, one combined repor
 Before building new UI or redesigning slop pages:
 1. Extract the user's **business type and main website purpose** from the prompt (if missing, ask that first before showing style choices).
 2. Lookup `anti-slop-design/database/INDEX.md` + matching `database/<category>.md`, then present **only the visual options and `anti-slop-design/references/style-gallery/` previews best suited to that business** (never default to warm beige paper or dump unrelated `01..05` styles).
-3. Inspect desktop/tablet/mobile visually via `audit-browser.mjs` (or Playwright MCP).
+3. Inspect desktop/tablet/mobile full-page screenshots visually via `audit-browser.mjs --full-page` (or Playwright MCP).
 
 ## Modes
 - **Lite**: Runs Lite mode across all 4 skills sequentially. Max 3 files per step.

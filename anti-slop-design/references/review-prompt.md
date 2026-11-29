@@ -38,8 +38,8 @@ Review [FILES] against these 5 criteria. Do not edit anything.
    - Labels: every form input has a visible label (not placeholder-only)
 
 5. LIVE BROWSER & RESPONSIVE EYES
-   Run `node anti-slop-design/scripts/audit-browser.mjs <file-or-url> --screenshots <dir>` (or inspect via Playwright MCP) at `1440px`, `768px`, and `390px` wide.
-   Verify: zero horizontal overflow (`scrollWidth <= expectedWidth`), zero clipped headings/cards, floating `position: absolute` hero/chart overlays leave clean visual clearance around sibling titles/labels at `1440px` and `768px`, zero transparent fixed-header collisions on scroll, zero broken `<img>` (`naturalWidth > 0`), zero SVG label-vs-line collisions, hero H1 visible on initial paint, and computed WCAG AA contrast. Inspect captured screenshots directly.
+   Run `node anti-slop-design/scripts/audit-browser.mjs <file-or-url> --screenshots <dir> --full-page` (or inspect via Playwright MCP) at `1440px`, `768px`, and `390px` wide.
+   Verify: zero horizontal overflow (`scrollWidth <= expectedWidth`), zero clipped headings/cards, floating `position: absolute` hero/chart overlays leave clean visual clearance around sibling titles/labels at `1440px` and `768px`, zero transparent fixed-header collisions on scroll, zero broken `<img>` (`naturalWidth > 0`), zero SVG label-vs-line collisions, hero H1 visible on initial paint, computed WCAG AA contrast, zero `WIREFRAME_BOX_BLOAT` / `EYEBROW_FATIGUE` / `MARKETING_WIDGET_BLOAT` (no `<input type="range">` or bordered-box clutter inside marketing bento), and zero template cloning (e.g. ZoomSphere `#Hashtag` yellow boxes on non-scheduler brands). Inspect full-page screenshots directly.
 
 SCORING (at the end):
 

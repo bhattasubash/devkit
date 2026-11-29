@@ -17,13 +17,16 @@ Removing AI slop only takes a page from *generic* to *empty*. World-class landin
    - **If matched**: Read the matching category file in `database/` and adapt its copy formulas, palette roles, font vibe, and visual vignettes to the user's real brand/details. Never reuse placeholder company names or unverified stats.
    - **If not matched**: Execute the **Custom Art Direction Protocol** (Sections 2–6 below) before writing HTML.
 4. **Visual Style Picker Gate (Show Reference Images First)**:
-   Before creating assets or writing code (unless the user already uploaded a reference image), **always present the 5 curated visual directions from `references/style-gallery/` WITH their preview images** (e.g., inside a User-Facing Visual Style Picker artifact/carousel) and ask the user to pick one by visual look:
+   Before creating assets or writing code (unless the user already uploaded a reference image), **always present the domain-matched visual directions from `references/style-gallery/` WITH their preview images** (e.g., inside a User-Facing Visual Style Picker artifact/carousel) and ask the user to pick one by visual look:
    - `01 · Crisp White + Pastel Bento` (`style-gallery/01-crisp-pastel-bento.jpg`)
    - `02 · Blueprint Grid Precision` (`style-gallery/02-blueprint-grid-saas.jpg`)
    - `03 · Playful Illustrated Stage` (`style-gallery/03-playful-illustrated-stage.jpg`)
    - `04 · Daylight Photography + Bento` (`style-gallery/04-daylight-photo-bento.jpg`)
    - `05 · Luminous Hero + Glass Dock` (`style-gallery/05-luminous-hero-glass-dock.jpg`)
+   - `06 · Editorial Serif + Monochrome Ink-Sketch & Photo Collage` *(for invite-only design/learning communities and calm editorial craft; zero pastel bentos or SaaS window chrome — see `database/education-edtech.md`)*
    Also confirm any non-negotiable brand colors, offers, or proof points.
+
+   **Anti-Template-Cloning Rule**: Never copy one brand's signature hero gimmick (e.g., ZoomSphere's 4 floating corner spots + yellow `#Hashtag` marker pill + Mon–Thu calendar grid) onto a different product or tone. Match **voice and seniority** before choosing layout geometry—if the brand is an understated invite-only community, choose Editorial Serif + Ink-Sketch Collage over noisy SaaS chrome.
 
 ---
 
@@ -76,22 +79,24 @@ Every landing page must include **at least 2 of these 3 real visual layers**:
 
 ---
 
-## 5. Seven Proven Hero Archetypes (Never Default to One Template)
+## 5. Eight Proven Hero Archetypes (Never Default to One Template)
 
 Choose the hero geometry that matches the brand instead of repeating one centered SaaS template:
 1. **Centered Framed Hero + Mini-UI Stage** *(Collaborative SaaS)*: Framed by spot graphics above a wide product window.
-2. **Exposed Swiss / Brutalist Lattice** *(Education / Type / Creative Tech)*: Open `50%` left whitespace counterbalancing a dense ruled syllabus or `2px`-bordered index.
-3. **Monumental Edge-to-Edge Anchor + Numbered Polarity Chapters** *(Architecture / Lore / Editorial)*: Full-bleed hero anchored by edge-to-edge wordmark, flipping light/dark across numbered chapters (`01 / 10`).
-4. **80% Open-Air Corner Copy + Sculptural Focal Visual** *(Biotech / Deep Tech)*: Tight corner headline leaving `~80%` calm breathing space around one centerpiece graphic.
-5. **Modest Headline + 50/50 Tactile Still-Life Split** *(Minimal E-Commerce)*: Deliberately understated H1 (`2–4` words) letting physical product photography carry all the scale.
-6. **Dark-to-Light Polarity Statement** *(Brand Agency / Archive)*: Pure ink opening statement flipping cleanly to crisp paper case-study splits with category pills.
-7. **Tactile Analog-Meets-Product + Story Tabs** *(Indie Mobile / Heritage)*: Physical paper/polaroid textures paired with interactive product tabs or desktop-to-mobile QR handoff.
+2. **Editorial Serif Statement + Central Ink-Sketch & Photo Collage** *(Invite-Only Communities / Design Craft — e.g. Shape)*: Ultra-minimal 2-item header (`Brand` + `Log in`), centered serif headline with calm access/pricing note, and a rich central black-ink wireframe + portrait cutout collage above borderless 3-pillar illustrations and alternating `#FFFFFF`/`#F5F5F7` split stories.
+3. **Exposed Swiss / Brutalist Lattice** *(Education / Type / Creative Tech)*: Open `50%` left whitespace counterbalancing a dense ruled syllabus or `2px`-bordered index.
+4. **Monumental Edge-to-Edge Anchor + Numbered Polarity Chapters** *(Architecture / Lore / Editorial)*: Full-bleed hero anchored by edge-to-edge wordmark, flipping light/dark across numbered chapters (`01 / 10`).
+5. **80% Open-Air Corner Copy + Sculptural Focal Visual** *(Biotech / Deep Tech)*: Tight corner headline leaving `~80%` calm breathing space around one centerpiece graphic.
+6. **Modest Headline + 50/50 Tactile Still-Life Split** *(Minimal E-Commerce)*: Deliberately understated H1 (`2–4` words) letting physical product photography carry all the scale.
+7. **Dark-to-Light Polarity Statement** *(Brand Agency / Archive)*: Pure ink opening statement flipping cleanly to crisp paper case-study splits with category pills.
+8. **Tactile Analog-Meets-Product + Story Tabs** *(Indie Mobile / Heritage)*: Physical paper/polaroid textures paired with interactive product tabs or desktop-to-mobile QR handoff.
 
 ---
 
 ## 6. Copywriting, Reinvented Sections & Viewport Safety
 
-- **Hero Copy Budget**: `2–9` word H1 using concrete sensory or measurable language (*"Homes where the loudest thing is the rain"*, *"Read exactly what's sent"*), `0–20` word subhead, max `2` CTAs. Modulate weight or italicize 1–2 payoff words for editorial cadence.
-- **Section Copy Budget**: `1` tiny tag/eyebrow (optional) + `4–7` word `<h2>` + `15–25` word plain-language body + `1` CTA. **At least 55% of each feature section must be visual graphics/UI and whitespace.**
+- **Hero Copy Budget**: `2–9` word H1 using concrete sensory or measurable language (*"Homes where the loudest thing is the rain"*, *"Read exactly what's sent"*), `0–20` word subhead, max `2` CTAs (skip mini-stat strips beneath hero CTAs when clean whitespace/artwork carries the fold). Modulate weight or italicize 1–2 payoff words for editorial cadence.
+- **Section Copy & Eyebrow Restraint**: Cap pill eyebrows across the **entire landing page to `1–2` max** (never put an eyebrow tag above every `<h2>`). Keep section copy to `4–7` word `<h2>` + `15–25` word plain-language body + `1` CTA. **At least 55% of each feature section must be visual graphics/UI and whitespace.**
+- **Borderless Bento & No Widget Bloat**: Default consumer bento tiles to **borderless `#F5F5F7`/`#F7F8FB` surfaces (`border: 0`)** with `<= 12` bordered boxes page-wide. Never cram interactive `<input type="range">` sliders, toggle-switch lists, JS countdown widgets, raw `<table>` leaderboards, or inline `<form>` radio surveys into marketing sections—place signup forms inside a clean `<dialog>` modal.
 - **Reinvent Standard Patterns**: Prefer hairline telemetry tables over KPI card boxes, two-sided chat-thread FAQs over dry accordions for conversational brands, and desktop-to-iPhone QR handoff for mobile utilities.
-- **Browser & Grid Guardrails**: Wrap flexible CSS Grid tracks with `minmax(0, 1fr)` so large display type never forces overflow; keep `header`/`nav` sticky/fixed backgrounds opaque or scrim-blurred; keep all interactive controls `>= 24×24px` (`44×44px` primary); verify at `1440px`, `768px`, and `390px` with `audit-browser.mjs`.
+- **Browser & Grid Guardrails**: Wrap flexible CSS Grid tracks with `minmax(0, 1fr)` so large display type never forces overflow; keep `header`/`nav` sticky/fixed backgrounds opaque or scrim-blurred; keep all interactive controls `>= 24×24px` (`44×44px` primary); verify full-page screenshots (`--full-page`) at `1440px`, `768px`, and `390px` with `audit-browser.mjs`.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -120,6 +120,56 @@ test('audit-browser.mjs passes clean responsive page and catches overflow, tiny 
     assert.ok(rules.has('HORIZONTAL_OVERFLOW'));
     assert.ok(rules.has('TOUCH_TARGET_TOO_SMALL'));
     assert.ok(rules.has('COMPUTED_LOW_CONTRAST'));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('audit-browser.mjs captures full-page screenshots and flags WIREFRAME_BOX_BLOAT on nested bordered cards', { skip: !hasBrowser }, async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'devkit-browser-bloat-'));
+  try {
+    const cards = Array.from({ length: 10 }, (_, i) => `
+      <div class="outer-box">
+        <div class="inner-box">
+          <div class="leaf-box">Item ${i + 1}</div>
+        </div>
+      </div>`).join('\n');
+    const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe Bloat Page</title>
+  <style>
+    :root { --bg: #ffffff; --ink: #141414; --line: #141414; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .outer-box { border: 1.5px solid var(--line); padding: 16px; margin-bottom: 24px; min-height: 220px; }
+    .inner-box { border: 1px solid var(--line); padding: 12px; }
+    .leaf-box { border: 1px solid var(--line); padding: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Wireframe Box Page</h1>
+    ${cards}
+  </main>
+</body>
+</html>`;
+    const filePath = join(dir, 'bloat.html');
+    await writeFile(filePath, html);
+    const shotDir = join(dir, 'shots');
+    const res = runBrowserAudit([filePath, '--viewports', '1440', '--screenshots', shotDir, '--full-page']);
+    assert.equal(res.exitCode, 1);
+    const rules = new Set(res.data.findings.map((f) => f.rule));
+    assert.ok(rules.has('WIREFRAME_BOX_BLOAT'), `Expected WIREFRAME_BOX_BLOAT, got ${JSON.stringify(res.data.findings)}`);
+    assert.ok(res.data.viewport_metrics.desktop_1440.borderedBoxes >= 22);
+    assert.ok(res.data.viewport_metrics.desktop_1440.maxBorderNestDepth >= 3);
+    assert.equal(res.data.screenshots.length, 1);
+    const pngBuf = readFileSync(res.data.screenshots[0]);
+    const pngHeight = pngBuf.readUInt32BE(20);
+    assert.ok(pngHeight > 1200, `Expected full-page PNG height > 1200, got ${pngHeight}`);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

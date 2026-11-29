@@ -296,3 +296,48 @@ test('Does not false-trigger REPEATED_ICON_CARD_GRID on hyphenated card classes 
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('Flags eyebrow pill fatigue, wireframe border overload, and marketing widget bloat inside bento cards', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'lint-wireframe-slop-'));
+  try {
+    const borderRules = Array.from({ length: 28 }, (_, i) => `.b-${i} { border: 1px solid var(--border); }`).join('\n');
+    await writeFile(join(dir, 'page.html'), `<!doctype html>
+<html lang="en">
+<head>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #141414;
+      --border: #d4d4d8;
+      --font-body: system-ui, sans-serif;
+    }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+    ${borderRules}
+  </style>
+</head>
+<body>
+  <main>
+    <section><span class="eyebrow">Tag 1</span><h1>Hero Heading</h1></section>
+    <section><span class="eyebrow">Tag 2</span><h2>Section Two</h2></section>
+    <section><span class="pill">Tag 3</span><h2>Section Three</h2></section>
+    <section><span class="section-tag">Tag 4</span><h2>Section Four</h2></section>
+    <section><span class="kicker">Tag 5</span><h2>Section Five</h2>
+      <div class="bento-card">
+        <h3>Interactive Widget</h3>
+        <input type="range" aria-label="Days saved" min="1" max="30" value="14">
+      </div>
+    </section>
+  </main>
+</body>
+</html>`, 'utf-8');
+
+    const res = runLinter(dir);
+    assert.equal(res.exitCode, 1);
+    const rules = new Set(res.data.findings.map((f) => f.rule));
+    assert.ok(rules.has('EYEBROW_FATIGUE'), `Expected EYEBROW_FATIGUE in ${JSON.stringify(res.data.findings)}`);
+    assert.ok(rules.has('WIREFRAME_BORDER_OVERLOAD'), `Expected WIREFRAME_BORDER_OVERLOAD in ${JSON.stringify(res.data.findings)}`);
+    assert.ok(rules.has('MARKETING_WIDGET_BLOAT'), `Expected MARKETING_WIDGET_BLOAT in ${JSON.stringify(res.data.findings)}`);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
