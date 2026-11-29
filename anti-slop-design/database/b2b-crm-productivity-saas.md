@@ -22,7 +22,7 @@
 - **Sub-Archetype 2 — Editorial Agentic Grid (*Jasper AI*)**:
   - Paper: `#FFFFFF`; Ink: deep midnight navy (`#10152B`); Exposed pastel graph-paper grid backdrops per product pillar: mint (`#D9FAD6`), blush (`#FDE4DF`), sky (`#D1EEFF`), butter (`#F9F7B0`); Sharp `2–4px` rectangular CTAs in vermilion (`#FA4B2A`) and navy.
 - **Sub-Archetype 3 — Airy Tactile SaaS (*Focus*, *Mixland*, *Taskible*, *ChronoTask*)**:
-  - Paper: `#FFFFFF` or warm cream (`#EEEDE8`); Soft vertical fluted glass or pastel mesh washes (`#EEF4FF` sky, `#F3EAFF` lavender, `#FCE4E4` blush); Accent: cobalt blue (`#2563EB`), mint (`#34E289`), or amethyst (`#7E3AF2`).
+  - Canvas: crisp `#FFFFFF` or cool soft surface (`#F7F8FB`); Soft vertical fluted glass or pastel mesh washes (`#EEF4FF` sky, `#F3EAFF` lavender, `#FCE4E4` blush); Accent: cobalt blue (`#2563EB`), mint (`#34E289`), or amethyst (`#7E3AF2`).
 
 ## 3. Typography & Vibe Matching
 - **Precision CRM / Workflow**: Crisp neo-grotesque (`Geist`, `Plus Jakarta Sans`, or `Public Sans`) at `600–700` (`-0.025em` tracking) paired optionally with editorial italic serif (`Instrument Serif`) for the 1–2 payoff words, plus `JetBrains Mono` for dashboard KPIs and tabular rates.

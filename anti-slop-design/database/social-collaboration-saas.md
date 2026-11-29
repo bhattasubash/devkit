@@ -18,11 +18,11 @@
 - **CTA Pairs**:
   - Solid dark ink (`#141414`) or brand fill pill (`Start a free trial`, `Get started now`) + crisp `1.5px` ink-outlined secondary pill (`Book a live demo`, `Book a demo`).
 
-## 2. Color Palette System ("Ink + Cream Paper + Pastel Stages + Spot Characters")
+## 2. Color Palette System ("Ink + Crisp Paper + Pastel Stages + Spot Characters")
 
 Use `:root` tokens structured into 4 clear roles:
-- **Ink**: `--color-ink: #141414` (headlines, crisp `1.5px–2px` outlines, primary button), `--color-ink-muted: #52504C` (subheads/body).
-- **Paper & Canvas**: `--color-paper-warm: #F6F3EA` (hero canvas, or `#F7F0E6` linen like *Slite*), `--color-surface: #FFFFFF` (lower page & UI window interiors).
+- **Ink**: `--color-ink: #141414` (headlines, crisp `1.5px–2px` outlines, primary button), `--color-ink-muted: #525560` (subheads/body).
+- **Paper & Canvas**: `--color-canvas: #FFFFFF` (crisp hero/page base) and `--color-surface-subtle: #F7F8FB` (trust/footer bands; opt-in warm editorial tint only if explicitly requested by the user).
 - **Pastel Section Stages** (full-width rounded containers `border-radius: 24px` behind feature vignettes):
   - `--stage-lilac: #C48BFF` / `#D4C5F9` (Workspaces / Publish)
   - `--stage-blush: #FCEBF4` / `#FFC5BA` (Workflow / Create)

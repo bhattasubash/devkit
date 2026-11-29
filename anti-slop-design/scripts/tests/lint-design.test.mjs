@@ -215,3 +215,84 @@ test('Flags text-wall interior cards lacking visual graphic primitives', async (
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('Flags oklch literal outside :root, layout transitions, scale(0), gradient text, ambient orbs, nested cards, and svg height=auto', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'lint-v2-rules-'));
+  try {
+    await writeFile(join(dir, 'motion-slop.css'), `
+.panel {
+  background: oklch(0.6 0.15 260);
+  transition: width 200ms ease-out;
+}
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.hero-title {
+  -webkit-background-clip: text;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel { transition: none; }
+}
+`);
+    await writeFile(join(dir, 'Page.tsx'), `
+export function Page() {
+  return (
+    <section>
+      <div className="rounded-full blur-3xl bg-purple-500/20" />
+      <h1 className="bg-clip-text text-transparent">Hello</h1>
+      <svg height="auto" viewBox="0 0 10 10"></svg>
+      <div className="card"><div className="card">Nested</div></div>
+    </section>
+  );
+}
+`);
+    const res = runLinter(dir);
+    assert.equal(res.exitCode, 1);
+    const rules = new Set(res.data.findings.map((f) => f.rule));
+    assert.ok(rules.has('LITERAL_COLOR'));
+    assert.ok(rules.has('LAYOUT_PROPERTY_TRANSITION'));
+    assert.ok(rules.has('SCALE_ZERO_START'));
+    assert.ok(rules.has('GRADIENT_TEXT_SLOP'));
+    assert.ok(rules.has('AMBIENT_GLOW_ORB'));
+    assert.ok(rules.has('SVG_HEIGHT_AUTO'));
+    assert.ok(rules.has('NESTED_CARD_SLOP'));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('Does not false-trigger REPEATED_ICON_CARD_GRID on hyphenated card classes alongside repeat(3, ...) steps', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'lint-bem-card-'));
+  try {
+    await writeFile(join(dir, 'wallet.html'), `<!doctype html>
+<html lang="en">
+<head>
+  <style>
+    :root {
+      --surface: #ffffff;
+      --ink: #141418;
+    }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body { background: var(--surface); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="wallet-card-object">
+      <div class="card-top">chip</div>
+      <div class="card-holder-name">Alex Rivera</div>
+      <div class="card-last4">4829</div>
+    </div>
+    <ol class="steps">
+      <li>1</li><li>2</li><li>3</li>
+    </ol>
+  </main>
+</body>
+</html>`);
+    const res = runLinter(dir);
+    assert.equal(res.exitCode, 0, `Expected 0 findings on hyphenated card classes, got: ${JSON.stringify(res.data?.findings)}`);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

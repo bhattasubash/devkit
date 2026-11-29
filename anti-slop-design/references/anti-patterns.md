@@ -8,8 +8,8 @@ Walk every table during the **Audit** phase. For each pattern found, record: fil
 
 | Pattern to Avoid | What to Do Instead | When It's Acceptable | Severity |
 |-----------------|-------------------|---------------------|----------|
-| Harsh or decorative gradients, gradient backgrounds | One flat background color from your token set. | A gradient that carries meaning: a data scale, a brand signature, or a deliberate design decision documented in `DESIGN.md`. | Reflex |
-| Pure white (`#fff`, `#ffffff`) backgrounds | A slightly tinted neutral (`--color-neutral-50`). | When contrast requirements or brand guidelines specifically call for pure white. State the reason. | Reflex |
+| Harsh or decorative gradients, gradient backgrounds | One flat crisp surface (`#ffffff` or `#f7f8fb`) or a single intentional luminous hero stage. | A gradient that carries meaning: a data scale, a brand signature, or a deliberate design decision documented in `DESIGN.md`. | Reflex |
+| Warm beige/parchment off-white paper (`#f6f4ef`, `#f6f3ea`, `#f7f0e6`) used as default SaaS/fintech canvas | Crisp pure white (`#ffffff`) paired with cool whisper surfaces (`#f7f8fb`) and vibrant pastel/dark bento stages (`#d9c2fa`, `#ddf1fd`, `#effa7a`, `#18181d`). | Only when the user explicitly selects an editorial print style from `style-gallery/`. | Floor |
 | Rainbow coloring, neon accents without purpose | Use **Ink + Paper + 2–4 Pastel Stage Tints + Spot Fills** from `:root` tokens. | Multi-color spots are intentional inside custom SVG illustrations and 1 hero keyword highlight, grounded by dark ink (`#141414`). | Reflex |
 | Generic pastel palettes, the purple-and-black AI default | A palette derived from the matching `database/*.md` blueprint or the brand's real world. No default AI color schemes. | Never acceptable as a default. | Floor |
 | Many color shades and opacities scattered through CSS | Declare Paper, Ink, Stage, and Semantic tokens cleanly inside `:root`. Zero un-tokenized literal `#hex`/`rgb()` scattered outside `:root`. | Never. All colors go through tokens. | Floor |
@@ -54,7 +54,11 @@ Walk every table during the **Audit** phase. For each pattern found, record: fil
 | Sparkle (✨) icons, unnecessary emoji as decoration | Remove them. Use real imagery or nothing. | A chat/messaging UI where emoji are content. | Reflex |
 | Radial orbs, dot-grid backgrounds, dithering, ASCII art | Real photography, real product screenshots, or clean empty space. | Dot-grid only on a design/creative tool where the grid is the product. | Reflex |
 | Terminal-window aesthetics, code breadcrumbs on non-dev pages | Only for developer tools where a terminal IS the product. | Dev tool landing pages, CLI documentation. | Reflex |
-| Excessive hover animations, animated arrows, parallax everywhere | Short purposeful motion: 150–250ms, ease-out, `transform` and `opacity` only. One reveal animation per page max. Respect `prefers-reduced-motion`. | An interactive showcase or portfolio where motion IS the content. Document the intent. | Floor |
+| Excessive hover animations, animated arrows, parallax everywhere | Short purposeful motion per `references/motion-rules.md`: `200–280ms` enters, `140–180ms` exits, `transform` & `opacity` only, no `scale(0)` starts. Respect `prefers-reduced-motion`. | An interactive showcase or portfolio where motion IS the content. Document the intent. | Floor |
+| Un-scrimmed transparent fixed/sticky headers overlapping scrolled headings | Give sticky/fixed headers an opaque or frosted backdrop scrim (`backdrop-filter` + tinted canvas fill) and `scroll-padding-top`. | Never collide nav links over readable body/display text. | Floor |
+| Multi-second forced preloaders, hidden initial hero text, or stacked blocking modals | Render Hero `<h1>`, primary CTA, and nav visibly on first paint (`opacity: 1`). Never ambush active reading with popups. | Never acceptable to block initial paint or stack modals. | Floor |
+| White/pale text over bright gradient highlights or dimmed scroll-reveal text `< 4.5:1` | Enforce WCAG AA contrast (`>= 4.5:1` body, `>= 3:1` large) with scrims or ink polarity switches verified by `audit-browser.mjs`. | Never drop below AA contrast on readable text. | Floor |
+| Desktop-only viewport lockouts (`"Designed for desktop only"`) | Collapse complex multi-column spans cleanly across `1440px`, `768px`, and `390px` using `minmax(0, 1fr)` grid tracks. | Never block mobile/tablet visitors. | Floor |
 
 ---
 
@@ -76,5 +80,6 @@ Walk every table during the **Audit** phase. For each pattern found, record: fil
 |-----------------|-------------------|---------------------|----------|
 | Arbitrary spacing/radius values (`p-[13px]`, `rounded-[22px]`) | Use theme scale tokens (`p-4`, `gap-6`, `rounded-md`). | Never for layout spacing; document if aligning to a third-party widget. | Reflex |
 | `!important` utility overrides outside reduced-motion resets | Fix selector order or component variant styling cleanly. | Only inside `@media (prefers-reduced-motion: reduce)` safety resets. | Reflex |
-| Purple/indigo/pink default gradients (`from-purple-500 ... to-indigo-500`) | Use flat surface tokens or a brand-specific palette from `:root`. | Only when documented as an intentional brand signature. | Floor |
-| Cliché copy in headings ("Elevate your game", "Unleash the power", "Seamless AI") | State the concrete mechanism, numeric constraint, or user outcome. | Never. | Reflex |
+| Purple/indigo/pink default gradients (`from-purple-500 ... to-indigo-500`) or gradient-clipped hero text | Use flat surface tokens or high-contrast solid ink / single intentional italic or signal color pivot. | Only when documented as an intentional brand signature. | Floor |
+| Ambient glowing blur blobs (`rounded-full blur-3xl`), `scale-0` start states, nested `.card` inside `.card`, or layout transitions (`width`/`height`/`padding`) | Remove decorative glow blobs; start overlays at `scale(0.92–0.97)`; flatten nested cards to hairlines/tinted bands; transition `transform`/`opacity` only. | Never. | Floor |
+| Cliché copy in headings ("Elevate your game", "Unleash the power", "Seamless AI") | State the concrete sensory/technical claim or numeric constraint (`"Homes where the loudest thing is the rain"`, `"Read exactly what's sent"`). | Never. | Reflex |

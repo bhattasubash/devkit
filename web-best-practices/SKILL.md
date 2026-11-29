@@ -20,8 +20,8 @@ Eliminate outdated legacy patterns, inaccessible controls, and layout stability 
 
 ## Procedure
 1. Initialize state: `node web-best-practices/scripts/devkit-state.mjs init --skill web-best-practices --mode <mode>` (record inventory via `devkit-state.mjs record --evidence "<pages>"` and `advance`).
-2. Run scanner: `node web-best-practices/scripts/check-html.mjs .` and record scan evidence before `advance`.
-3. Check rules: Load `references/checklist.md` and `references/modern-patterns.md`. Record file, line, and quote per finding.
+2. Run scanners: `node web-best-practices/scripts/check-html.mjs .` and (for rendered HTML/URLs) `node web-best-practices/scripts/audit-browser.mjs <target>` (or Playwright MCP at `1440/768/390`), recording scan evidence before `advance`.
+3. Check rules: Load `references/checklist.md` and `references/modern-patterns.md` (and `references/ai-product-ux.md` only for AI/agent apps). Record file, line, and quote per finding.
 4. Draft fix plan, write `.devkit/scope.json` (`allowed_files`, `allow_dependency_changes: false`), and run `devkit-state.mjs record --evidence "<plan>"`.
 5. Approval Gate:
    STOP. Reply 'approve' to continue, or tell me what to change. Do not continue until the user replies in this chat.

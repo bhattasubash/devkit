@@ -59,12 +59,14 @@ Walk through every table during the **Scan** phase. Mark each item Pass or Fail 
 
 | # | Check | Pass/Fail | Evidence |
 |---|-------|-----------|----------|
-| 1 | Layout renders correctly at 360px viewport width (small phone) with no overflow or truncation | | |
-| 2 | Layout renders correctly at 768px viewport width (tablet portrait) | | |
-| 3 | Layout renders correctly at 1280px viewport width (laptop) | | |
-| 4 | No horizontal page scroll at any tested viewport width | | |
-| 5 | All touch targets (buttons, links, form controls) are at least 44×44 CSS pixels | | |
+| 1 | Layout renders correctly at `390px` (and `360px`) viewport width with zero horizontal overflow or clipping (verify via `audit-browser.mjs` or Playwright MCP) | | |
+| 2 | Layout renders correctly at `768px` viewport width (tablet portrait) with zero transparent fixed-header collisions | | |
+| 3 | Layout renders correctly at `1440px` / `1280px` viewport width (desktop/laptop) with hero H1 visible on initial paint | | |
+| 4 | Zero horizontal page scroll, broken images (`naturalWidth === 0`), or SVG label collisions across tested widths | | |
+| 5 | All interactive controls `>= 24×24px` (WCAG 2.2 AA minimum) and `44×44px` recommended for primary actions / touch targets | | |
 | 6 | Images use `srcset` and `sizes` attributes or `<picture>` element for responsive delivery | | |
+
+*Note*: If the project includes AI chat, streaming responses, or agent tools, also load `references/ai-product-ux.md`.
 
 ---
 

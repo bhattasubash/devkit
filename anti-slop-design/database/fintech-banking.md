@@ -19,6 +19,10 @@
   - Hero stage: vibrant iris-violet gradient (`#7F78F7` → `#5D54E8`) with subtle translucent grid & diagonal light beams, white text; Body: crisp `#FFFFFF` with pale lavender trust strip (`#F5F4FD`); Ink: `#0F172A`; Primary dark accent: `#18181B`.
 - **Variant B — Warm Pastel Consumer Mobile (*Flora*, *MOFIN*)**:
   - Paper: `#FFFFFF` or `#F8F8FA`; Ink: `#0D0D0D`; 3-card feature pastel stages: butter yellow (`#FCE88C`), periwinkle (`#BEB8FF`), blush peach (`#FDD4CA`); Electric lime (`#BFF84C`) or radial lavender glow (`#EAD7FD`) spot highlights; Dark `#18181B` testimonials band for mid-page contrast (*MOFIN*).
+- **Variant C — Crisp White + Staggered Pastel Bento E-Wallet (*Monterey*)**:
+  - Canvas: crisp pure `#FFFFFF` + `#F7F8FA` subtle trust strip (zero warm beige paper); Ink: `#141418`; Primary pastel accents: soft lilac (`#D7B4FA` / `#D9C2FA` with `#141418` dark ink text on primary CTA), electric lime-butter (`#EFFA7A`), ice sky (`#DDF1FD`), and dark obsidian anchor cards (`#18181D`).
+  - Hero: Left crisp bold sans H1 (`5–9` words) + short descriptor + `Get Started` (lilac pill) & `Play Demo` (outline), paired right with a layered UI cluster (tilted lilac payment card overlapping a grouped pastel bar-chart card `Expenses Statistic`, floating balance chip, and `Recent Transfer` avatar strip).
+  - Rhythm: Lime-yellow metric block (`3.5 m`) + partner bank logos -> centered 3-step horizontal dashed `1 — 2 — 3` `How It Works?` -> staggered `2 + 1` pastel bento (`Secured` ice-sky + `Cashback` lime-butter left, tall `All in One Apps` lilac right embedding dark transaction row + white progress stepper) -> asymmetric 3-tile dark balance + `Most Used` + `Device` user photo row.
 
 ## 3. Typography & Vibe Matching
 - Modern geometric sans (`Plus Jakarta Sans`, `DM Sans`, or `Outfit`) — `500–600` weight with tight `-0.02em` tracking on display headings, `400` body, and `tabular-nums` (`JetBrains Mono` or lining figures) for balances (`$5,567.00`), transactions, and pricing tables.
