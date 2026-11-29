@@ -207,7 +207,7 @@ Run locally on Windows with Node `v24.11.1`. CI runs on Ubuntu, macOS, and Windo
 
 | Check | Result | Command |
 | :--- | :--- | :--- |
-| Test suite (18 files) | 96 pass, 0 fail, 0 skipped | `node --test` |
+| Test suite (18 files) | 98 pass, 0 fail, 0 skipped | `node --test` |
 | 10-case scanner benchmark | 20/20 defects found, 5/5 clean controls, 0 false positives | `node evals/run-10-cases.mjs --assert-pass` |
 | Eval and grader suites (5 files) | 28 pass, 0 fail | `node --test evals/tests/*.test.mjs` |
 | Hard Mode traps | 10/10 pass (false-positive and obfuscation traps) | `node --test evals/tests/hard-mode.test.mjs` |
