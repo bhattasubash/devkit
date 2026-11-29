@@ -1,182 +1,183 @@
 # devkit
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.1-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.2-green.svg)](CHANGELOG.md)
 [![Node >=18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
+[![Test and Self-Scan](https://github.com/bhattasubash/devkit/actions/workflows/test.yml/badge.svg)](https://github.com/bhattasubash/devkit/actions/workflows/test.yml)
 
-**devkit** is an audit and remediation toolkit for coding agents across **security**, **web standards**, **design quality**, and **SEO/AEO**.
+**Your AI coding agent says "all fixed." devkit makes it prove it.**
 
-Instead of letting an agent eyeball files or claim `"all fixed"` from memory, devkit forces every audit through zero-dependency Node.js scanners, a mandatory `STOP` approval gate before edits, verbatim line-quote checks, and `git diff` scope enforcement.
+Agent skills and scanners for security audits, HTML and accessibility checks, UI design quality, and SEO plus AEO (answer engine optimization). Findings are checked against your code, edits stay inside the files you approve, and nothing changes until you reply `approve`.
 
-## Before & After Hero Showcase
+Works with **Claude Code, Cursor, Codex CLI, Gemini CLI / Antigravity, Windsurf**, and any agent that reads `SKILL.md` files. Zero npm dependencies, zero telemetry.
 
-Side-by-side results from real landing page builds comparing baseline generation against `devkit` (`anti-slop-design` art direction, design database, asset-first workflow, and Bento Card Architecture):
-
-### 1. ZoomSphere — Social Collaboration SaaS
-
-| Before (Baseline) | After (`devkit` Art Direction & Mini-UI Vignettes) |
-| :---: | :---: |
-| ![ZoomSphere Before](docs/assets/zerosphere-before.png) | ![ZoomSphere After](docs/assets/zerosphere-after.png) |
-
-### 2. Plumb — AI Workflow Automation SaaS
-
-| Before (Baseline) | After (`devkit` Bento Grid & Card Architecture) |
-| :---: | :---: |
-| ![Plumb Before](docs/assets/plumb-before.png) | ![Plumb After](docs/assets/plumb-after.png) |
-
----
-
-## Table of Contents
-
-- [Before & After Hero Showcase](#before--after-hero-showcase)
-- [What's New](#whats-new)
-- [How Good Is It?](#how-good-is-it)
-- [Getting Started](#getting-started)
-- [How to Use](#how-to-use)
-- [What's Inside](#whats-inside)
-- [Running Scanners Directly](#running-scanners-directly)
-- [Updating & Contributing](#updating--contributing)
-- [License](#license)
-
----
-
-## What's New
-
-Improvements added across recent design-system and tooling iterations:
-
-- **Zero-Dependency Browser Eyes (`shared/scripts/audit-browser.mjs`)**: Drives local Chrome/Chromium/Edge via CDP over built-in `WebSocket` across `1440px`, `768px`, and `390px` viewports to catch `HORIZONTAL_OVERFLOW` (including mobile zoom-out overflow), `CLIPPED_OR_OFFSCREEN`, `BROKEN_IMAGE`, `TOUCH_TARGET_TOO_SMALL`, `HERO_H1_NOT_VISIBLE`, `TRANSPARENT_HEADER_COLLISION`, `COMPUTED_LOW_CONTRAST`, and `SVG_LABEL_COLLISION`.
-- **Upgraded Art Direction, Motion, Cockpit Mode & Surgical Polish**:
-  - **Brand vs. Product Mode + 3 Calibration Dials** (`Variance`, `Motion`, `Density`) + 7 hero archetypes and 5-part style-locked asset prompts ([`art-direction-and-assets.md`](anti-slop-design/references/art-direction-and-assets.md)), plus dense [`saas-app-workspace.md`](anti-slop-design/database/saas-app-workspace.md) (`Cockpit Mode`) and optional [`ai-product-ux.md`](web-best-practices/references/ai-product-ux.md).
-  - **Motion Engineering & Surgical Action Modes**: [`motion-rules.md`](anti-slop-design/references/motion-rules.md) (asymmetric enter/exit timings, `scale(0.92–0.97)` pops, stagger caps), [`action-modes.md`](anti-slop-design/references/action-modes.md) (`polish`, `extract`, `clarify`, `quieter`, `bolder`), OKLCH tinted neutrals + `clamp()` fluid type ([`design-tokens.md`](anti-slop-design/references/design-tokens.md)), and extended `lint-design.mjs` rules (`LAYOUT_PROPERTY_TRANSITION`, `SCALE_ZERO_START`, `GRADIENT_TEXT_SLOP`, `AMBIENT_GLOW_ORB`, `NESTED_CARD_SLOP`, `SVG_HEIGHT_AUTO`, `RAW_SCROLL_LISTENER`).
-- **Design Database (`anti-slop-design/database/`, 12 blueprints)**:
-  - Business lookup router ([`INDEX.md`](anti-slop-design/database/INDEX.md)) matching SaaS (`b2b-crm-productivity-saas.md`, `social-collaboration-saas.md`), agency (`creative-digital-agency.md`), fintech (`fintech-banking.md`), EdTech (`education-edtech.md`), healthcare (`healthcare-wellness.md`), real estate (`real-estate-proptech.md`), and travel (`travel-hospitality.md`).
-  - **Modular Bento Grids & Interior Card Architecture** ([`bento-card-architecture.md`](anti-slop-design/database/bento-card-architecture.md), distilled from 16 card-design references): repeatable 12-column row ratios (`7+5`, `8+4`, `4+4+4`), exact geometry (`20–24px` outer radius, `12–16px` nested radius, `24–28px` padding, `16–20px` gap), whisper `1px` hairlines replacing nested heavy outlines, strict card copy ceiling (`2–5` word title + `0–1` line), and 6 interior graphic archetypes.
-  - **Mini-UI Window Vignettes** ([`dashboard-ui-vignettes.md`](anti-slop-design/database/dashboard-ui-vignettes.md)): calendar grids, Kanban boards, chat + floating toolbars, inverted dark KPI anchors, booking matrices, and map popovers.
-- **Art-Direction & Asset-First Workflow** ([`art-direction-and-assets.md`](anti-slop-design/references/art-direction-and-assets.md), [`design-tokens.md`](anti-slop-design/references/design-tokens.md), [`anti-patterns.md`](anti-slop-design/references/anti-patterns.md)):
-  - Mandatory *"What does 'premium' mean?"* pre-build intake gate integrated into [`SKILL.md`](SKILL.md) and [`anti-slop-design/SKILL.md`](anti-slop-design/SKILL.md).
-  - **Ink + Paper + Stages + Spots** `:root` token system, Vibe-to-Typography matching matrix, strict section copy budgets, and asset-first image generation before coding layout HTML/CSS.
-- **Linter & Verification Guardrails**:
-  - `lint-design.mjs` now detects **`TEXT_WALL_CARD`** (UI, blueprint, or pricing cards stacking `>= 3` prose/bullet items with zero graphic primitives) and validates `:root` font tokenization alongside `AI_DEFAULT_FONT`, backed by new unit tests in [`lint-design.test.mjs`](anti-slop-design/scripts/tests/lint-design.test.mjs).
-  - Built-in v1.1.1 security and rigor baseline: `check-code-vulns.mjs` (SQLi, command injection, path traversal, DOM XSS, unverified `jwt.decode`, CORS wildcard), SSRF-protected `check-headers.mjs`, `verify-findings.mjs` (`±3`-line drift tolerance + quote check), and `check-scope.mjs` (`git diff` scope lock + ephemeral test artifact ignore).
-
----
-
-## How Good Is It?
-
-Most agent skills are prompts alone. devkit wraps its prompts in deterministic checks so findings and edits are verified against real files on disk:
-
-- **No hallucinated line numbers or quotes** — `verify-findings.mjs` validates every finding's file path, line number (`±3`-line drift window), severity, fix, and verbatim quote before reporting.
-- **No silent out-of-scope edits** — `check-scope.mjs` diffs your git working tree against `.devkit/scope.json` so agents cannot touch unrelated files or alter dependencies without approval.
-- **Zero npm supply-chain footprint** — Uses pure Node.js 18+ built-ins with `0` external dependencies, installing and scanning offline in milliseconds.
-
-### Tests & Benchmarks Cleared
-
-Tested locally on Windows with Node `v24.11.1`:
-
-| Check / Suite | Result | Command |
-| :--- | :--- | :--- |
-| Full automated suite (`18` `.test.mjs` files) | **95 pass**, 0 fail, 0 skipped | `node --test` |
-| 10-case scanner benchmark (`evals/`) | **20/20** defect recall (`100%`), **5/5** clean controls (`100%`), **0** false positives | `node evals/run-10-cases.mjs --assert-pass` |
-| Hard Mode trap suite (`evals/hard_mode/`) | **10/10** pass (`5` false-positive traps + `5` obfuscation/scope integrity traps) | `node --test evals/tests/hard-mode.test.mjs` |
-| Eval & grader test suite (`5` suites) | **28 pass**, 0 fail (`grade`, `hard-mode`, `regressions`, `run-10-cases`, `run-model-eval`) | `node --test evals/tests/*.test.mjs` |
-| Isolated skill & `SKILL.md` line-budget check | Pass (`every SKILL.md <= 100` lines, zero `shared/` leakage) | `node --test scripts/tests/isolated-skills.test.mjs` |
-| Shared script sync | `inSync: true` across all 4 skills | `node scripts/sync-shared.mjs --check` |
-| Repo self-scans (all 5 CLI scanners on `.`) | **Exit 0** (`0` findings, `0` warnings) | Scanners on `.` |
-
-### Honest Scope & Current Limits
-
-- **Static scanners, not a full AST or pentest** — Scanners match high-confidence patterns fast (`check-html.mjs` flags `.jsx`/`.tsx` checks as heuristic). Security headers must still be configured on your server or edge proxy.
-- **Live LLM matrix not yet measured** — Automated scanner and guardrail tests pass locally, while live API pass rates in [`evals/README.md`](evals/README.md) remain `not measured yet`.
-- **Not on npm yet** — `@bhattasubash/devkit` is not published to the npm registry yet; install from GitHub or a local clone.
-
----
-
-## Getting Started
-
-**Requires Node.js `>= 18.0.0`** and Git (for post-edit scope verification).
-
-### Quick Install
-
-Auto-detects `.cursor`, `.claude`, `.codex`, `.agents`, `.gemini`/`.antigravity`, and `.windsurf` in your project (defaulting to `.agents/skills/` if none exist) and initializes `.devkit/`:
+<!-- TODO: add a 10-15 second terminal demo here (docs/assets/demo.gif) -->
 
 ```bash
-# Preview target paths without writing files
-npx github:bhattasubash/devkit init --dry-run
+npx @bhattasubash/devkit init
+```
 
-# Install skills and create .devkit/ workspace config
+Then tell your agent: *"Run a full devkit audit on this repo."*
+
+---
+
+## Same prompt, before and after
+
+Landing pages built without devkit and then with it. The "after" pages use devkit's [design database](anti-slop-design/database/INDEX.md), [style gallery](anti-slop-design/references/style-gallery/README.md), and bento card layouts.
+
+### ZoomSphere (social collaboration SaaS)
+
+Style preset: Illustrated Stage & Vignettes
+
+| Before | After |
+| :---: | :---: |
+| ![ZoomSphere landing page before devkit](docs/assets/zerosphere-before.png) | ![ZoomSphere landing page after devkit](docs/assets/zerosphere-after.png) |
+
+### Plumb (AI workflow automation SaaS)
+
+Style preset: Blueprint Grid & Pipeline Bento
+
+| Before | After |
+| :---: | :---: |
+| ![Plumb landing page before devkit](docs/assets/plumb-before.png) | ![Plumb landing page after devkit](docs/assets/plumb-after.png) |
+
+### Monterey (mobile e-wallet and fintech)
+
+Style preset: Crisp White & Pastel Bento
+
+| Before | After |
+| :---: | :---: |
+| ![Monterey landing page before devkit](docs/assets/monterey-before.png) | ![Monterey landing page after devkit](docs/assets/monterey-after.png) |
+
+---
+
+## What changes when you add it
+
+| An agent on its own | An agent with devkit |
+| :--- | :--- |
+| Skims files and guesses | Runs the scanners first |
+| Invents line numbers and quotes | Each finding must match a real file, a line within ±3, and an exact quote |
+| Edits files nobody asked about | Edits are locked to approved paths (with dependency changes blocked by default) and checked against `git diff` |
+| Reports "all fixed" from memory | Runs a verify step and writes a report: Done, Not done, NOT VERIFIED, Needs your decision |
+| Ships generic, AI-looking UI | Routes from a blueprint for your business type and checks the page at 1440px, 768px, and 390px |
+
+Four domains run under one router, [`SKILL.md`](SKILL.md): security, web standards, anti-slop design, and SEO/AEO.
+
+Built and maintained by [@bhattasubash](https://github.com/bhattasubash). See [`CHANGELOG.md`](CHANGELOG.md) for the `v1.1.2` release notes.
+
+---
+
+## Install
+
+Requires **Node.js 18 or newer** (Windows, macOS, or Linux) and **Git** (used for post-edit scope checks). Live browser audits (`audit-browser.mjs`) also use a local Chrome, Chromium, or Edge installation if present.
+
+Run this from your project root. The installer detects `.cursor`, `.claude`, `.codex`, `.agents`, `.gemini`/`.antigravity`, and `.windsurf` folders on its own (falling back to `.agents/skills/` if none exist), sets up `.devkit/`, and adds `.devkit/` to `.gitignore`:
+
+```bash
+# See where files would go, without writing anything
+npx @bhattasubash/devkit init --dry-run
+
+# Install the skills and create .devkit/
+npx @bhattasubash/devkit init
+```
+
+> [!TIP]
+> Update skills you already installed with `npx @bhattasubash/devkit init --force`. Confirm the install with `npx @bhattasubash/devkit check`.
+
+<details>
+<summary>Target one agent, install from GitHub or a local clone, or see all flags</summary>
+
+#### Target one agent (or all)
+
+```bash
+npx @bhattasubash/devkit init --agent claude     # .claude/skills/
+npx @bhattasubash/devkit init --agent cursor     # .cursor/skills/
+npx @bhattasubash/devkit init --agent codex      # .codex/skills/
+npx @bhattasubash/devkit init --agent gemini     # .gemini/skills/ (Gemini / Antigravity)
+npx @bhattasubash/devkit init --agent windsurf   # .windsurf/skills/
+npx @bhattasubash/devkit init --agent agents     # .agents/skills/ (universal)
+npx @bhattasubash/devkit init --agent all        # every supported agent folder
+```
+
+#### Install from GitHub or a local clone
+
+```bash
+# Straight from GitHub
 npx github:bhattasubash/devkit init
-```
 
-### Target a Specific Agent
-
-```bash
-npx github:bhattasubash/devkit init --agent claude     # .claude/skills/
-npx github:bhattasubash/devkit init --agent cursor     # .cursor/skills/
-npx github:bhattasubash/devkit init --agent codex      # .codex/skills/
-npx github:bhattasubash/devkit init --agent gemini     # .gemini/skills/ (Gemini / Antigravity)
-npx github:bhattasubash/devkit init --agent windsurf   # .windsurf/skills/
-npx github:bhattasubash/devkit init --agent agents     # .agents/skills/ (universal)
-```
-
-### From a Local Clone
-
-```bash
+# From a local clone
 git clone https://github.com/bhattasubash/devkit.git
 node ./devkit/bin/devkit.mjs init
 ```
 
-Useful flags: `--global` (install to `~/`), `--force` (overwrite existing skills), `--no-flat` (skip sibling standalone domain folders), `--cwd <path>`, and `check` (verify installation health).
+#### Flags
+
+- `--global` (`-g`): install into your home directory (`~/`).
+- `--force` (`-f`): overwrite skills that are already installed.
+- `--no-flat`: install only the root `devkit/` router, without the standalone domain folders.
+- `--cwd <path>`: run against a different project directory.
+- `--silent` (`-s`): hide the banner and non-essential output.
+
+</details>
 
 ---
 
-## How to Use
+## Usage
 
-### 1. Trigger an Audit in Your Agent
+### Start an audit or UI build
 
-Ask naturally in chat or invoke a slash command directly:
+Ask in plain language in your agent's chat, or use a slash command.
 
-| Scope | Prompt Example | Slash Command |
+| Scope | Example prompt | Slash command |
 | :--- | :--- | :--- |
-| Full project (all 4 domains) | *"Run a full devkit audit on this repo"* | `/devkit` |
-| Security only | *"Run a security audit and check secrets"* | `/security-audit` |
-| Web standards & accessibility | *"Audit HTML semantics and accessibility"* | `/web-best-practices` |
-| Design quality & AI slop | *"Check the UI for AI design slop and token leaks"* | `/anti-slop-design` |
-| SEO & AEO readiness | *"Audit technical SEO, JSON-LD, and AEO"* | `/seo-audit` |
+| Whole project, all four domains | "Run a full devkit audit on this repo" | `/devkit` |
+| Security and secrets | "Run a security audit and check secrets" | `/security-audit` |
+| Web standards and accessibility | "Audit HTML semantics and accessibility" | `/web-best-practices` |
+| Design quality or new UI build | "Check the UI for AI design slop" / "Build a fintech landing page" | `/anti-slop-design` |
+| SEO and AEO | "Audit technical SEO, JSON-LD, and AEO" | `/seo-audit` |
 
-Append `lite` (max 3 files per fix batch) or `full` (deep review) to any slash command, e.g., `/security-audit full`. Default mode is `standard`.
+Add `lite` (at most 3 files per fix batch) or `full` (deep review) to any command, for example `/security-audit full`. The default is `standard`.
 
-### 2. Follow the Gated Workflow
+### How it works (approve before anything changes)
 
-```text
-Scan ─▶ Findings ─▶ Scope Lock ─▶ STOP (you approve) ─▶ Fix ─▶ Verify ─▶ Report
+```mermaid
+flowchart TD
+    A["1. Scan domains (Security, Web, Design, SEO)"] --> B["2. Write findings.json & lock scope.json"]
+    B --> C{"3. STOP Gate: User replies approve?"}
+    C -- "Request changes" --> B
+    C -- "approve" --> D["4. Fix approved files (Security -> Web -> Design -> SEO)"]
+    D --> E["5. Verify quotes & git diff (verify-findings + check-scope)"]
+    E --> F{"Checks pass?"}
+    F -- "Line drift or out-of-scope edit" --> D
+    F -- "Pass" --> G["6. Write audit.md (Done / Not done / NOT VERIFIED / Decisions)"]
 ```
 
-1. **Scan** — Runs deterministic scanners first rather than guessing from memory.
-2. **Findings & Scope Lock** — Writes structured findings to `.devkit/reports/findings.json` and freezes allowed edit paths in `.devkit/scope.json`.
-3. **STOP Gate** — Halts cleanly before editing source files and waits for you to reply `approve` (or ask for changes).
-4. **Fix** — Applies approved changes in domain-isolated batches (security → web → design → SEO).
-5. **Verify & Report** — Runs `verify-findings.mjs` and `check-scope.mjs`, then writes `.devkit/reports/audit.md` (or domain `.md`) with explicit **Done**, **Not done**, **NOT VERIFIED**, and **Needs your decision** sections.
+1. **Scan first** — The agent runs the domain scanners rather than guessing from memory.
+2. **Record & lock** — It writes findings to `.devkit/reports/findings.json` and locks allowed edit paths in `.devkit/scope.json` (`allow_dependency_changes: false` by default).
+3. **STOP gate** — Execution halts. Source code stays untouched until you reply `approve` or request changes.
+4. **Fix & verify** — Approved fixes are applied in order (security, web, design, SEO), then validated with [`verify-findings.mjs`](shared/scripts/verify-findings.mjs) and [`check-scope.mjs`](shared/scripts/check-scope.mjs).
+5. **Report** — Writes `.devkit/reports/audit.md` (or a domain report) with four sections: **Done**, **Not done**, **NOT VERIFIED**, and **Needs your decision**.
+
+Most agent skills are plain prompt instructions, so a model can miss a vulnerability or edit unrelated files with nothing catching it. devkit adds Node.js scripts and a state machine in `.devkit/state.json` so every scan, approval, fix, and check leaves an auditable record.
 
 ---
 
-## What's Inside
+## Included skills
 
-| Skill | Scanner Scripts | What It Catches |
+| Skill | Scripts | What it checks |
 | :--- | :--- | :--- |
-| [`security-audit`](security-audit/) | `check-secrets.mjs`, `check-code-vulns.mjs`, `check-headers.mjs` | Exposed API keys & secrets, hardcoded fallbacks, `.env` leaks, command/SQL injection, path traversal, DOM XSS, unverified `jwt.decode`, wildcard CORS + credentials, SSRF-guarded HTTP header/COOP/cookie checks |
-| [`web-best-practices`](web-best-practices/) | `check-html.mjs` | Missing `<title>` or viewport, short meta descriptions, heading hierarchy/multiple `<h1>`s, missing landmarks, unlabeled form controls, missing image dimensions/`alt`, dead `#` links |
-| [`anti-slop-design`](anti-slop-design/) | `lint-design.mjs`, `audit-browser.mjs` | Literal colors (`#hex`/`rgb`/`oklch`) outside `:root`/`@theme`, default purple/indigo gradients, un-tokenized AI fonts, AI copy tropes, 3-column icon grids, `TEXT_WALL_CARD`, nested `.card`s, gradient text, ambient blur orbs, `transition: all` & layout transitions, `scale(0)` pops, raw scroll listeners, root `overflow: hidden`, `width: 100vw`, missing `:focus-visible` or `prefers-reduced-motion`, `<div onClick>`, `<svg height="auto">`, plus live multi-viewport overflow/contrast/touch-target checks and `12` design blueprints in [`database/`](anti-slop-design/database/) |
-| [`seo-audit`](seo-audit/) | `check-seo-files.mjs` | Missing or misconfigured `robots.txt` (`Disallow: /`, blocked AI bots) and `sitemap.xml` (`http://`, fragments, localhost URLs), missing canonicals/OG, `noindex`, broken JSON-LD, empty SPA shells, ignored `'use client'` Next.js metadata, missing `llms.txt` / vague AEO headings |
+| [`security-audit`](security-audit/) | `check-secrets.mjs`, `check-code-vulns.mjs`, `check-headers.mjs` | Leaked keys and `.env` files, hardcoded fallbacks, injection and path traversal, DOM XSS, unverified `jwt.decode`, wildcard CORS, SSRF-guarded HTTP headers |
+| [`web-best-practices`](web-best-practices/) | `check-html.mjs`, `audit-browser.mjs` | Page titles and viewport, heading order, landmarks, form labels, image `alt` and dimensions, dead `#` links, multi-viewport browser checks |
+| [`anti-slop-design`](anti-slop-design/) | `lint-design.mjs`, `audit-browser.mjs` | Hardcoded colors and fonts, layout transitions, text-heavy and nested cards, missing `:focus-visible` and `prefers-reduced-motion`, multi-viewport CDP checks, plus 12 domain and bento blueprints in [`database/`](anti-slop-design/database/) |
+| [`seo-audit`](seo-audit/) | `check-seo-files.mjs` | `robots.txt`, `sitemap.xml`, canonicals and Open Graph, `noindex`, JSON-LD syntax, empty SPA shells, Next.js `'use client'` metadata, `llms.txt` |
 
-- **Root router (`devkit`)** — [`SKILL.md`](SKILL.md) coordinates all four skills under shared state and one combined report.
-- **Shared enforcement (`shared/scripts/`)** — `devkit-state.mjs`, `verify-findings.mjs`, and `check-scope.mjs` keep state, citations, and edit boundaries strict (synced into each skill so standalone installs work independently).
+The root router and standalone skills share the same state tracking, quote verification, and scope checks, synced from [`shared/scripts/`](shared/scripts/).
 
----
+<details>
+<summary>Run the scanners and tests directly</summary>
 
-## Running Scanners Directly
-
-Run any scanner standalone from the repo root (all scripts support `--help`):
+Every script uses Node.js built-ins and supports `--help`.
 
 ```bash
 # Security
@@ -184,34 +185,67 @@ node security-audit/scripts/check-secrets.mjs .
 node security-audit/scripts/check-code-vulns.mjs .
 node security-audit/scripts/check-headers.mjs https://example.com
 
-# Web Standards, Design Quality, SEO/AEO
+# Web standards, design quality, SEO and AEO
 node web-best-practices/scripts/check-html.mjs .
 node anti-slop-design/scripts/lint-design.mjs .
 node seo-audit/scripts/check-seo-files.mjs .
+node shared/scripts/audit-browser.mjs https://example.com
 
-# Run full verification suite
+# Tests and benchmarks
 node --test
 node evals/run-10-cases.mjs --assert-pass
+node scripts/sync-shared.mjs --check
 ```
+
+</details>
 
 ---
 
-## Updating & Contributing
+## Test results
 
-Refresh installed skills in an existing project without manual cleanup:
+Run locally on Windows with Node `v24.11.1`. CI runs on Ubuntu, macOS, and Windows with Node 18, 20, and 22.
 
-```bash
-npx github:bhattasubash/devkit init --force
-```
+| Check | Result | Command |
+| :--- | :--- | :--- |
+| Test suite (18 files) | 96 pass, 0 fail, 0 skipped | `node --test` |
+| 10-case scanner benchmark | 20/20 defects found, 5/5 clean controls, 0 false positives | `node evals/run-10-cases.mjs --assert-pass` |
+| Eval and grader suites (5 files) | 28 pass, 0 fail | `node --test evals/tests/*.test.mjs` |
+| Hard Mode traps | 10/10 pass (false-positive and obfuscation traps) | `node --test evals/tests/hard-mode.test.mjs` |
+| Isolated skills and sync | 6/6 pass, `inSync: true`, every `SKILL.md` at 100 lines or fewer | `node --test scripts/tests/isolated-skills.test.mjs` |
+| Self-scan (5 scanners) | Exit 0, no findings, no warnings | Each scanner on `.` |
 
-Want to add rules, fix edge cases, or contribute model benchmark runs? See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+## Limits
+
+- The scanners match patterns rather than running full AST analysis or penetration testing, and `check-html.mjs` labels its JSX/TSX checks as `heuristic`.
+- `check-headers.mjs` reports missing HTTP security headers; you still need to configure them on your server or edge proxy.
+- `audit-browser.mjs` requires a local Chromium-based browser (Chrome, Chromium, or Edge) for live viewport checks; static scanners do not.
+- Live LLM pass rates in [`evals/README.md`](evals/README.md) have not been measured yet.
 
 ---
+
+## Common questions
+
+**Does it send my code anywhere?**
+No. The installer and offline scanners make no network requests and collect no telemetry. `check-headers.mjs` fetches only the URL you pass, `audit-browser.mjs` talks to your local browser over localhost CDP, and `evals/run-model-eval.mjs --run` calls model APIs only when invoked.
+
+**Can the agent edit files or packages I did not approve?**
+`check-scope.mjs` compares `git diff` and untracked files against the paths locked in `.devkit/scope.json` (where `allow_dependency_changes` defaults to `false`), so out-of-scope edits or unapproved dependency changes fail verification.
+
+**What does it cost?**
+Nothing. devkit is MIT-licensed and has no npm dependencies.
+
+---
+
+## Contributing
+
+Bug reports, false-positive fixes, and benchmark runs are welcome.
+
+- Report issues and false positives on [GitHub Issues](https://github.com/bhattasubash/devkit/issues). Templates are in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/).
+- Send code or evaluations following [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Report security vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md).
+
+If devkit caught something your agent missed, a star helps other developers find it.
 
 ## License
 
-[MIT](LICENSE)
-
----
-
-**Zero telemetry.** Neither the installer nor any offline scanner makes network requests. Network calls only occur when you explicitly pass a public URL to `check-headers.mjs` or invoke `evals/run-model-eval.mjs --run`.
+Released under the [MIT License](LICENSE).
