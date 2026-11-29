@@ -14,9 +14,11 @@
  *   5. HERO_H1_NOT_VISIBLE       (missing or invisible/off-fold <h1> on initial load)
  *   6. TRANSPARENT_HEADER_COLLISION (fixed/sticky transparent header overlapping scrolled content)
  *   7. COMPUTED_LOW_CONTRAST     (text contrast < 4.5:1 normal or < 3:1 large against resolved bg)
+ *   8. SVG_LABEL_COLLISION       (SVG text colliding with plotted stroke paths)
+ *   9. WIREFRAME_BOX_BLOAT       (excessive visible bordered boxes or nested wireframe boxes)
  *
  * Usage:
- *   node audit-browser.mjs <html-file-or-url> [--screenshots <dir>] [--viewports 1440,768,390]
+ *   node audit-browser.mjs <html-file-or-url> [--screenshots <dir>] [--full-page] [--viewports 1440,768,390]
  *
  * Exit codes:
  *   0 = clean (or browser unavailable when --allow-missing-browser is passed; check status field)
@@ -44,6 +46,7 @@ Usage:
 
 Options:
   --screenshots <dir>     Save viewport PNG screenshots into <dir>
+  --full-page             Capture full scroll height on screenshots (captureBeyondViewport)
   --viewports <list>      Comma-separated widths (default: 1440,768,390)
   --browser <path>        Explicit path to Chrome/Chromium/Edge binary
   --help, -h              Show this help message and exit
@@ -380,6 +383,44 @@ function buildEvaluateScript(expectedWidth) {
     }
   }
 
+  // Visible bordered box bloat & deep wireframe nesting (1440px desktop primary check)
+  const hasVisibleBoxBorder = (el) => {
+    const st = getComputedStyle(el);
+    const bw = parseFloat(st.borderTopWidth) || 0;
+    const bl = parseFloat(st.borderLeftWidth) || 0;
+    const br = parseFloat(st.borderRightWidth) || 0;
+    const bb = parseFloat(st.borderBottomWidth) || 0;
+    if (!(bw > 0 && bl > 0 && br > 0 && bb > 0)) return false;
+    if (st.borderTopStyle === 'none') return false;
+    if (st.borderTopColor === 'rgba(0, 0, 0, 0)' || st.borderTopColor === 'transparent') return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= 60 && r.height >= 28;
+  };
+  const borderedEls = [...document.querySelectorAll('section, article, div, form, table, aside')].filter((el) => {
+    const st = getComputedStyle(el);
+    if (st.display === 'none' || st.visibility === 'hidden') return false;
+    return hasVisibleBoxBorder(el);
+  });
+  let maxBorderNestDepth = 0;
+  for (const b of borderedEls) {
+    let depth = 1;
+    let cur = b.parentElement;
+    while (cur) {
+      if (hasVisibleBoxBorder(cur)) depth++;
+      cur = cur.parentElement;
+    }
+    if (depth > maxBorderNestDepth) maxBorderNestDepth = depth;
+  }
+  if (EXPECTED_VW >= 1200 && (borderedEls.length >= 22 || (borderedEls.length >= 16 && maxBorderNestDepth >= 3))) {
+    issues.push({
+      rule: 'WIREFRAME_BOX_BLOAT',
+      severity: 'medium',
+      selector: 'body',
+      quote: 'borderedBoxes=' + borderedEls.length + ' maxBorderNestDepth=' + maxBorderNestDepth,
+      fix: 'Replace nested bordered wireframe boxes with borderless soft surfaces (#F5F5F7 / #F7F8FB) and open whitespace.',
+    });
+  }
+
   return {
     metrics: {
       scrollWidth: sw,
@@ -388,6 +429,8 @@ function buildEvaluateScript(expectedWidth) {
       scrollHeight: document.documentElement.scrollHeight,
       overflow: sw > Math.min(vw, EXPECTED_VW) + 1 || vw > EXPECTED_VW + 1,
       headerCollision,
+      borderedBoxes: borderedEls.length,
+      maxBorderNestDepth,
     },
     issues,
   };
@@ -405,6 +448,7 @@ async function main() {
   let screenshotsDir = null;
   let explicitBrowser = null;
   let requestedWidths = null;
+  let fullPage = false;
 
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
@@ -414,6 +458,8 @@ async function main() {
         process.exit(2);
       }
       screenshotsDir = resolve(args[++i]);
+    } else if (a === '--full-page') {
+      fullPage = true;
     } else if (a === '--browser') {
       if (!args[i + 1]) {
         console.error(JSON.stringify({ error: '--browser requires an executable path' }));
@@ -519,6 +565,7 @@ async function main() {
     const allFindings = [];
     const viewportMetrics = {};
     const savedScreenshots = [];
+    const fullPageScreenshots = [];
     let counter = 0;
 
     for (const vp of viewports) {
@@ -556,9 +603,21 @@ async function main() {
         if (!shotPath.startsWith(shotBase + sep)) {
           throw new Error('Refusing screenshot write outside target directory');
         }
-        const shot = await cdp.send('Page.captureScreenshot', { format: 'png' }, sessionId);
+        const shot = await cdp.send(
+          'Page.captureScreenshot',
+          fullPage ? { format: 'png', captureBeyondViewport: true } : { format: 'png' },
+          sessionId
+        );
         await writeFile(shotPath, Buffer.from(shot.data, 'base64'));
         savedScreenshots.push(shotPath);
+        if (!fullPage && vp.width >= 1200) {
+          const fullShotPath = resolve(shotBase, `${vp.name}-${vp.width}-full.png`);
+          const fullShot = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true }, sessionId);
+          await writeFile(fullShotPath, Buffer.from(fullShot.data, 'base64'));
+          fullPageScreenshots.push(fullShotPath);
+        } else if (fullPage) {
+          fullPageScreenshots.push(shotPath);
+        }
       }
     }
 
@@ -568,6 +627,7 @@ async function main() {
       viewports_checked: viewports.map((v) => `${v.width}x${v.height}`),
       viewport_metrics: viewportMetrics,
       screenshots: savedScreenshots,
+      full_page_screenshots: fullPageScreenshots,
       total_findings: allFindings.length,
       findings: allFindings,
     };

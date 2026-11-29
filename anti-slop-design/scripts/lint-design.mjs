@@ -127,6 +127,7 @@ function lintCssContent(content, filePath, lineOffset = 0) {
   let hasKeyframes = false;
   let firstAnimationLine = null;
   let firstAnimationQuote = null;
+  let fullBorderCount = 0;
   const hasReducedMotion = content.includes('prefers-reduced-motion');
 
   let currentSelector = '';
@@ -347,6 +348,22 @@ function lintCssContent(content, filePath, lineOffset = 0) {
         quote: trimmed.slice(0, 100),
         fix: 'Avoid !important overrides; fix selector specificity or cascade layers instead.',
       });
+    }
+
+    // H2. Wireframe border overload (>= 26 non-zero full border declarations)
+    if (!inRootOrTheme && !isComment && /(?<![-\w])border\s*:\s*(?!0(?:\s|;|px|$)|none\b|transparent\b)/i.test(cleanLine)) {
+      fullBorderCount++;
+      if (fullBorderCount === 26) {
+        findings.push({
+          id: nextId(),
+          rule: 'WIREFRAME_BORDER_OVERLOAD',
+          severity: 'medium',
+          file: relFile(filePath),
+          line: lineNum,
+          quote: trimmed.slice(0, 100),
+          fix: 'Too many full-border rules (26+). Default bento and feature cards to borderless soft surfaces (#F5F5F7 / #F7F8FB) and open whitespace.',
+        });
+      }
     }
 
     if (!isComment && (/@keyframes\b/i.test(cleanLine) || (/\banimation\s*:\s*[a-zA-Z]/i.test(cleanLine) && !/\banimation\s*:\s*none\b/i.test(cleanLine)))) {
@@ -639,6 +656,74 @@ async function lintMarkupFile(filePath) {
         line: lineNumberAt(visibleContent, cm.index),
         quote: block.split(/\r?\n/)[0].replace(/\s+/g, ' ').trim().slice(0, 80),
         fix: 'Cut stacked prose/bullet lines inside cards; add tinted inner bands, mini charts/waveforms, multi-day grids, or capacity meters.',
+      });
+    }
+  }
+
+  // Eyebrow pill fatigue (>= 4 headings immediately preceded by eyebrow/pill/badge/kicker tags)
+  const eyebrowMatches = [
+    ...visibleContent.matchAll(
+      /<(?:span|p|div)\b[^>]*class(?:Name)?=["'][^"']*\b(?:eyebrow|kicker|section-tag|stage-tag|pill|badge)\b[^"']*["'][^>]*>[\s\S]{1,120}?<\/(?:span|p|div)>\s*<h[1-3]\b/gi
+    ),
+  ];
+  if (eyebrowMatches.length >= 4) {
+    const fourth = eyebrowMatches[3];
+    findings.push({
+      id: nextId(),
+      rule: 'EYEBROW_FATIGUE',
+      severity: 'medium',
+      file: relFile(filePath),
+      line: lineNumberAt(visibleContent, fourth.index),
+      quote: fourth[0].split(/\r?\n/)[0].trim().slice(0, 80),
+      fix: 'Cap section eyebrow pills to 1–2 per page; let typography and whitespace carry section hierarchy.',
+    });
+  }
+
+  // Marketing widget bloat: <input type="range"> or >= 3 inputs inside marketing showcase cards (outside <dialog>/<form>)
+  const noDialogsOrForms = visibleContent
+    .replace(/<dialog\b[^>]*>[\s\S]*?<\/dialog>/gi, (m) => m.replace(/[^\n]/g, ' '))
+    .replace(/<form\b[^>]*>[\s\S]*?<\/form>/gi, (m) => m.replace(/[^\n]/g, ' '));
+  const cardOpenRe = /<(div|article)\b[^>]*class(?:Name)?=["'][^"']*\b(?:[a-z-]+-card|bento-tile)\b[^"']*["'][^>]*>/gi;
+  let widgetReported = false;
+  for (const co of noDialogsOrForms.matchAll(cardOpenRe)) {
+    if (widgetReported) break;
+    const tagName = co[1].toLowerCase();
+    const openRe = new RegExp(`<${tagName}\\b[^>]*>`, 'gi');
+    const closeRe = new RegExp(`</${tagName}>`, 'gi');
+    let depth = 1;
+    let cursor = co.index + co[0].length;
+    const tail = noDialogsOrForms.slice(cursor);
+    const tokens = [];
+    for (const m of tail.matchAll(openRe)) tokens.push({ idx: m.index, delta: 1 });
+    for (const m of tail.matchAll(closeRe)) tokens.push({ idx: m.index, delta: -1, end: m.index + m[0].length });
+    tokens.sort((a, b) => a.idx - b.idx);
+    let endOffset = tail.length;
+    for (const t of tokens) {
+      depth += t.delta;
+      if (depth === 0) {
+        endOffset = t.end;
+        break;
+      }
+    }
+    const cardHtml = noDialogsOrForms.slice(co.index, cursor + endOffset);
+    const rangeInput = cardHtml.match(/<input\b[^>]*type=["']range["'][^>]*>/i);
+    const inputCount = [...cardHtml.matchAll(/<input\b/gi)].length;
+    if (rangeInput || inputCount >= 3) {
+      widgetReported = true;
+      const hitLine = rangeInput
+        ? lineNumberAt(noDialogsOrForms, co.index + rangeInput.index)
+        : lineNumberAt(noDialogsOrForms, co.index);
+      const hitQuote = rangeInput
+        ? rangeInput[0].slice(0, 80)
+        : co[0].split(/\r?\n/)[0].trim().slice(0, 80);
+      findings.push({
+        id: nextId(),
+        rule: 'MARKETING_WIDGET_BLOAT',
+        severity: 'medium',
+        file: relFile(filePath),
+        line: hitLine,
+        quote: hitQuote,
+        fix: 'Replace interactive range sliders and dense form inputs inside marketing bento cards with clean visual previews or custom artwork.',
       });
     }
   }

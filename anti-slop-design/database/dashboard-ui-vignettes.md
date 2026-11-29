@@ -3,7 +3,8 @@
 **Source References Distilled**: 9 standalone UI screens (*Zentra*, *INVE*, *FindHome*, *EstateVista*, *Nova Residence*, *TimeFrame*, *Hireism*, *Jenny Wilson LMS*, *E-Commerce Store Ops*) + embedded landing-page product windows (*ZoomSphere*, *Buffer*, *Flowen*, *Focotech*, *Taskible*, *Slite*, *Travelwise*).
 
 ## Why This File Exists
-Never represent a software product or service workflow on a landing page with empty wireframe boxes, generic stat cards full of `[X]`, or dull feature bullet lists. Use these verified vignette recipes to build **crisp, realistic, art-directed mini-UI scenes** inside colored stages.
+Never represent a **software/SaaS dashboard** workflow on a landing page with empty wireframe boxes, generic stat cards full of `[X]`, or dull feature bullet lists.
+**Important Scope Guardrail**: Only use dashboard UI vignettes when the user's product *actually IS* a SaaS workspace, CRM, analytics suite, or multi-pane web app. For **consumer mobile utilities (*Detach*), editorial learning communities (*Shape*), wellness brands, or creative agencies**, use **custom spot illustrations, tilted graphic cards, and borderless `#F5F5F7` bento art** instead—never force fake calendars, Kanban boards, `<input type="range">` sliders, or toggle forms onto non-dashboard brands!
 
 ---
 

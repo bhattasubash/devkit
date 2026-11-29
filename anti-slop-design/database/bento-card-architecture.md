@@ -30,18 +30,20 @@ Never stack identical 3-up text boxes. Alternate asymmetric track ratios across 
 
 ## 3. Surface, Color & Border Philosophy (No Wireframe Clutter)
 
-1. **The Card Surface Carries the Mood**: Style cards directly with soft pastel/tinted surfaces (`#DDF1FD` ice sky, `#D9C2FA` lilac, `#EFFA7A` lime-butter, `#FCEBF4` blush, `#E6F7ED` mint, `#F7F8FB` cool whisper) on a crisp `#FFFFFF` canvas instead of warm beige paper or bordered white boxes inside colored boxes.
-2. **Dark / Saturated Focal Anchor (`1–2` per Grid)**: Invert 1–2 focal cards into deep ink (`#10152B`) or saturated brand accent (`#4F46E5` / `#CC3519`) with white typography to anchor eye tracking across the grid (*nue*, *Mallik*).
-3. **Whisper Hairlines Over Heavy Black Borders**: Use either borderless soft-tinted surfaces with whisper shadow (`0 2px 10px rgba(16, 21, 43, 0.04)`) or `1px solid rgba(16, 21, 43, 0.07)`. **Never** draw heavy `1.5px–2px` black outlines around every nested pill, chip, meter, and sub-panel inside a card.
+1. **Borderless Soft Surfaces First (`0px` Outer Card Borders)**: Style bento cards directly with soft neutral/pastel fills (`#F5F5F7` signature *Detach* consumer grey, `#F7F8FB` cool whisper, `#DDF1FD` ice sky, `#D9C2FA` lilac, `#EFFA7A` lime-butter, `#FCEBF4` blush, `#E6F7ED` mint) on a crisp `#FFFFFF` canvas with **`border: 0`**. Never wrap bento cards inside `1.5px–2px` black wireframe boxes containing more bordered white boxes!
+2. **Dark / Saturated Focal Anchor (`0–1` per Grid)**: Invert at most `1` focal card into deep ink (`#10152B`) or saturated brand accent (`#4F46E5`) only when data contrast calls for it (*nue*, *Mallik*). Calm consumer apps (*Detach*) keep all 5 bento cards on unified soft `#F5F5F7` while **illustrations and tilted mini-cards inside** supply the color.
+3. **Zero Nested Wireframe Boxes (`<= 12` Bordered Boxes Page-Wide)**: Keep floating micro-cards inside a bento tile borderless (`border: 0`, `box-shadow: 0 6px 18px rgba(16, 21, 43, 0.06)`). Never stack 3 levels of bordered boxes (`card > panel > chip`), and cap full-border UI rules across an entire landing page so it never reads like a settings screen.
 4. **45–55% Open Breathing Space**: Leave calm empty tinted surface around the text and visual focal point so the card reads in under 1 second.
 
 ---
 
-## 4. Strict Interior Copy Ceiling (Cut Unnecessary Text)
+## 4. Strict Interior Copy & Control Ceiling (No Interactive Widget Bloat)
 
-- **Card Title**: `2–5` words (`1.25rem–1.5rem` / `20px–24px`, weight `500–600`, `-0.02em` tracking, line-height `1.2`, max 2 lines).
+- **Card Title**: `2–5` words (`1.25rem–1.5rem` / `20px–24px`, weight `600–700`, `-0.02em` tracking, line-height `1.2`, max 2 lines).
 - **Card Subtext**: `0–1` short line (`<= 12` words, `0.875rem–0.9375rem` / `14px–15px`, muted ink, line-height `1.45`).
-- **Prohibited Inside Showcase Cards**: Multi-sentence paragraphs, `•` bullet lists, nested 3-row pill clouds, and redundant status tags when the graphic already communicates the status.
+- **Prohibited Inside Marketing Bento Cards**:
+  - Multi-sentence paragraphs, `•` bullet lists, nested 3-row pill clouds.
+  - **Interactive form/dashboard bloat** (`<input type="range">` sliders, toggle-switch lists, JS countdown timers with 3 action buttons, raw HTML `<table>` leaderboards, or inline `<form>` radio surveys). Represent concepts visually using **tilted floating preview bars, illustrated spot badges (`<img>`), 3-tile angled decks, or clean avatar rows** (`border: 0`), and keep actual sign-up inputs inside a dedicated `<dialog>` modal!
 
 ---
 
