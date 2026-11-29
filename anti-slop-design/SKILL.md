@@ -19,10 +19,10 @@ Eliminate generic AI visual tells and build world-class, art-directed interfaces
 - **Surgical Sub-Modes** (`references/action-modes.md`): `polish` (zero layout rewrite), `extract`, `clarify`, `quieter`, `bolder`.
 
 ## Pre-Build Intake & Database Routing (Build or Redesign)
-1. **Ask & Calibrate Before Building**: Set **Mode** (`Brand` vs `Product`), **Variance**, **Motion**, and **Density**, and ask what **"premium"** means for this brand. Never default to one centered template or hand-coded SVG/CSS fake artwork.
-2. **Lookup Domain**: Check `database/INDEX.md`: adapt the matching `database/<category>.md` (or `database/saas-app-workspace.md` for Product/Cockpit UI) + `references/art-direction-and-assets.md`.
-3. **Generate Real Assets First**: Apply the 5-part style-locked prompt formula to create `./assets/*.png|webp` via `image-generator` before writing HTML/CSS, then embed with `<img>`. Reserve `<svg>` strictly for icons (`<= 24px`), logos, and data charts.
-4. **Visual Interiors, Not Text-Wall Cards**: For marketing bento grids (`database/bento-card-architecture.md`), cap copy at `2–5` word title + `0–1` line (`<= 12` words) with `20–24px` tinted/dark cards and 1 focal graphic. For dense apps, use `1px` `divide-y` rows.
+1. **Business & Website Purpose First**: Extract what kind of business this is and the website's main conversion/product goal from the prompt. If missing, ask that FIRST before asking aesthetic/premium questions.
+2. **Search Database Before Style Options**: Lookup `database/INDEX.md` and read the matched `database/<category>.md` (or `database/saas-app-workspace.md` for Product/Cockpit UI) + `references/art-direction-and-assets.md`.
+3. **Domain-Matched Visual Style Picker**: Unless the user uploaded a target reference image, show ONLY the directions best suited to that business—matching previews from `references/style-gallery/` paired with `database/<category>.md` variants (never blindly dump unrelated `01..05` styles or warm beige paper `#F6F4EF`/`#F6F3EA`).
+4. **Generate Real Assets & Craft Cards**: Create `./assets/*.png|webp` via `image-generator` with the 5-part formula first; embed via `<img>` (`<svg>` strictly for icons `<= 24px`, avatar busts, logos, charts). Cap bento copy at `2–5` words + `0–1` line (`<= 12` words); dense apps use `1px` `divide-y` rows.
 
 ## Procedure
 1. Initialize state: `node anti-slop-design/scripts/devkit-state.mjs init --skill anti-slop-design --mode <mode>` (record inventory via `devkit-state.mjs record --evidence "<files>"` and `advance`).

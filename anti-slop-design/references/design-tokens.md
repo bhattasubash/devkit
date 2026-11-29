@@ -10,8 +10,8 @@ Every visual value that repeats must live in a declared CSS custom property. No 
 
 | Category | Token Pattern | Example | Rule |
 |----------|--------------|---------|------|
-| **Neutrals & Ink (OKLCH)** | `--color-neutral-{step}` / `--color-ink` | `oklch(0.97 0.008 85)`, `--color-ink: oklch(0.18 0.01 85)` | Tint neutrals subtly toward your paper/brand hue in `oklch()` instead of dead `#000`/`#888`/`#fff`. Ink passes 4.5:1+ over all paper and stage tints. |
-| **Brand & Stages** | `--color-brand-{step}`, `--color-stage-{name}` | `--color-brand-500`, `--color-stage-lilac: #C48BFF` | Primary brand steps + 2–4 soft pastel/contrast section stage tokens (`lilac`, `blush`, `butter`, `mint`) — or bold monochrome + 1 surgical signal color. |
+| **Canvas, Surface & Ink** | `--color-canvas` / `--color-surface` / `--color-ink` | `#ffffff`, `#f7f8fb` (`oklch(0.98 0.004 250)`), `--color-ink: #141418` | Default to crisp `#ffffff` canvas + cool whisper surfaces (`#f7f8fb`) for SaaS, fintech, and consumer apps (or deep `#0d1017` dark studio). **Never** default to warm beige/cream paper (`#f6f4ef`, `#f6f3ea`, `oklch(... 85)`). Ink passes 4.5:1+ over all surfaces and pastel stages. |
+| **Brand & Stages** | `--color-brand-{step}`, `--color-stage-{name}` | `--color-stage-lilac: #d9c2fa`, `--color-stage-sky: #ddf1fd`, `--color-stage-lime: #effa7a` | Primary brand accent + 2–4 distinct pastel/dark section stage tokens (`lilac`, `sky`, `lime`, `blush`, `obsidian`) — never one flat grey/beige tone everywhere. |
 | **Spots** | `--color-spot-{name}` | `--color-spot-yellow: #F6DC6B`, `--color-spot-coral` | 1–3 vibrant spot accents reserved strictly for custom art, 1 keyword marker pill, and status chips (never sprayed across body text). |
 | **Semantic** | `--color-{name}` | `--color-success`, `--color-warning`, `--color-danger`, `--color-info` | 4 semantic colors. Each with a background tint variant (`--color-success-bg`). |
 | **Typography** | `--font-{role}` | `--font-body`, `--font-heading`, `--font-mono` | Match vibe per `references/art-direction-and-assets.md`. Use `font-variant-numeric: tabular-nums` on prices, metrics, and counters; keep prose `45–75ch`. |
@@ -27,7 +27,7 @@ Every visual value that repeats must live in a declared CSS custom property. No 
 
 Run these grep/search commands during Audit. Each match outside `:root` or token declarations is a finding.
 
-1. **Literal colors**: Search for `#[0-9a-fA-F]{3,8}`, `rgb(`, `rgba(`, `hsl(`, `hsla(`, `oklch(`, `oklab(`, `color-mix(` outside `:root {}`, `@theme {}`, or Tailwind config.
+1. **Literal colors**: Search for `#[0-9a-fA-F]{3,8}`, `rgb(`, `rgba(`, `hsl(`, `hsla(`, `oklch(`, `oklab(`, `color-mix(` outside `:root {}`, `@theme {}`, or Tailwind config. Bind compact inline SVG icons/avatars directly to `:root` variables (`fill="var(--avatar-skin-1)"`) so no hex leaks outside tokens.
 2. **Literal fonts**: Search for `font-family:` values that are not `var(--font-*)`.
 3. **Literal spacing**: Search for `margin:`, `padding:`, `gap:` values in `px` that are not multiples of your base unit (4 or 8).
 4. **Important overrides**: Search for `!important`. Each instance means broken specificity — fix the cascade instead.
@@ -105,7 +105,7 @@ Copy this as a starting point. Replace values with the project's actual brand co
   /* Shadow & Scrim */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-lg: 0 4px 12px -1px rgb(0 0 0 / 0.1);
-  --scrim-nav: oklch(0.98 0.005 85 / 0.88);
+  --scrim-nav: oklch(1 0 0 / 0.9);
 
   /* Motion (Exits Faster Than Entrances) */
   --duration-fast: 140ms;

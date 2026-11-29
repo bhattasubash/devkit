@@ -17,7 +17,7 @@ Review [FILES] against these 5 criteria. Do not edit anything.
    List every literal color (#hex, rgb(), hsl()), font-family, spacing value, or border-radius outside a declared CSS variable or token block. Each is a finding.
 
 2. AI TELLS — check these 5 groups and list which patterns are present:
-   a. Colour and surfaces: decorative gradients, pure white bg, neon, too many color shades, excessive shadows/glass
+   a. Colour and surfaces: decorative gradients, warm beige/parchment off-white used by default instead of crisp `#ffffff` or dark studio, neon, too many color shades, excessive shadows/glass
    b. Typography: AI-default fonts (Inter/Geist without stated reason), ALL CAPS labels, eyebrow above every heading, periods in titles, em dashes everywhere
    c. Layout: three-cards-in-a-row, generic bento grid, 3-tier pricing, borders around everything, pills/tags on every item, excessive corner radius
    d. Decoration: icons on every line, sparkle emoji, radial orbs, dot-grids, terminal aesthetics (on non-dev page), excessive animation
@@ -39,7 +39,7 @@ Review [FILES] against these 5 criteria. Do not edit anything.
 
 5. LIVE BROWSER & RESPONSIVE EYES
    Run `node anti-slop-design/scripts/audit-browser.mjs <file-or-url> --screenshots <dir>` (or inspect via Playwright MCP) at `1440px`, `768px`, and `390px` wide.
-   Verify: zero horizontal overflow (`scrollWidth <= expectedWidth`), zero clipped headings/cards, zero transparent fixed-header collisions on scroll, zero broken `<img>` (`naturalWidth > 0`), zero SVG label-vs-line collisions, hero H1 visible on initial paint, and computed WCAG AA contrast. Inspect captured screenshots directly.
+   Verify: zero horizontal overflow (`scrollWidth <= expectedWidth`), zero clipped headings/cards, floating `position: absolute` hero/chart overlays leave clean visual clearance around sibling titles/labels at `1440px` and `768px`, zero transparent fixed-header collisions on scroll, zero broken `<img>` (`naturalWidth > 0`), zero SVG label-vs-line collisions, hero H1 visible on initial paint, and computed WCAG AA contrast. Inspect captured screenshots directly.
 
 SCORING (at the end):
 

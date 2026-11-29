@@ -23,7 +23,7 @@ Walk this checklist during the **Audit** phase for every component and screen. E
 | **Default** | Resting visual appearance | Styled with token values. Clear affordance (looks clickable/interactive). |
 | **Hover** | Subtle visual change on mouse over | `transition: background-color var(--duration-fast) var(--ease-out)` or similar. Change within 150ms. Not needed on touch devices. |
 | **Focus** | Visible focus ring for keyboard users | `:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }`. Appears instantly (no transition on outline). Never `outline: none` without a visible replacement. |
-| **Active / Pressed** | Visual feedback on click/tap | Slight scale down (`transform: scale(0.98)`) or color shift. Confirms the press registered. |
+| **Active / Pressed** | Visual feedback on click/tap | Slight scale down (`transform: scale(0.98)`) or color shift. Confirms the press registered. When toggling text inside icon buttons, update a dedicated inner label `<span>` rather than overwriting parent `.textContent` (which wipes the SVG icon). |
 | **Disabled** | Visually distinct, interaction blocked | Reduced opacity (0.5) or greyed out. `cursor: not-allowed`. Use `aria-disabled="true"` or `disabled` attribute. Never just remove the click handler with no visual change. |
 | **Loading / Busy** | Action is processing, prevent double-submit | Button shows spinner + "Saving…" text. `aria-busy="true"`. Click handler returns early if already processing. Never allow double-submit on forms. |
 

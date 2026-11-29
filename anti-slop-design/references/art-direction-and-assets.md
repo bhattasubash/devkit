@@ -16,22 +16,25 @@ Removing AI slop only takes a page from *generic* to *empty*. World-class landin
 3. **Database Lookup (`database/INDEX.md`)**:
    - **If matched**: Read the matching category file in `database/` and adapt its copy formulas, palette roles, font vibe, and visual vignettes to the user's real brand/details. Never reuse placeholder company names or unverified stats.
    - **If not matched**: Execute the **Custom Art Direction Protocol** (Sections 2–6 below) before writing HTML.
-4. **Ask What "Premium" Means (Intake Gate)**:
-   Before creating assets or writing code, ask the user 2–3 concise questions (or honor explicit answers / pre-authorized defaults if given):
-   - *"What does premium feel like for this brand?"* (e.g., *Playful Illustrated Stage*, *Tactile Editorial Print*, *Exposed Swiss Grid*, *80% Open-Air Sculptural*, *Warm Photographic Trust*, *Monochrome Polarity*)
-   - *"Which real visual asset style fits best?"* (Editorial Spot Illustrations, Still-Life/Lifestyle Photography, 3D Studio Renders — always generated first as image files in `./assets/`)
-   - *"Any non-negotiable brand colors, offers, or proof points?"*
+4. **Visual Style Picker Gate (Show Reference Images First)**:
+   Before creating assets or writing code (unless the user already uploaded a reference image), **always present the 5 curated visual directions from `references/style-gallery/` WITH their preview images** (e.g., inside a User-Facing Visual Style Picker artifact/carousel) and ask the user to pick one by visual look:
+   - `01 · Crisp White + Pastel Bento` (`style-gallery/01-crisp-pastel-bento.jpg`)
+   - `02 · Blueprint Grid Precision` (`style-gallery/02-blueprint-grid-saas.jpg`)
+   - `03 · Playful Illustrated Stage` (`style-gallery/03-playful-illustrated-stage.jpg`)
+   - `04 · Daylight Photography + Bento` (`style-gallery/04-daylight-photo-bento.jpg`)
+   - `05 · Luminous Hero + Glass Dock` (`style-gallery/05-luminous-hero-glass-dock.jpg`)
+   Also confirm any non-negotiable brand colors, offers, or proof points.
 
 ---
 
-## 2. The "Ink + Paper + Stages + Spots" Palette System
+## 2. The "Ink + Canvas + Stages + Spots" Palette System
 
-Do not trap every landing page in grey-on-grey boredom. Build palettes around **4 clear functional roles** (all declared as CSS variables in `:root`):
+Do not trap landing pages in dull warm-beige paper (`#F6F3EA` / `#F6F4EF`) or grey-on-grey boredom. Build palettes around **4 clear functional roles** (all declared as CSS variables in `:root`):
 
-1. **Ink (`1–2` roles)**: Deep near-black (`#141414`, `#10152B`, or `#181411`) for headlines, `1.5px–2px` tactile outlines, and crisp primary CTAs. Ensures `≥ 4.5:1` contrast effortlessly over light or pastel surfaces.
-2. **Paper (`1–2` roles)**: Tinted hero atmosphere (`#F6F3EA` warm cream, `#F7F0E6` linen, `#EEF4FF` ice wash) paired with clean `#FFFFFF` for UI windows and alternating sections—never flat pure white everywhere unless intentional minimalism.
-3. **Section Stages (`2–4` soft pastel or bold contrast blocks)**: Wide rounded containers (`border-radius: 20px–24px`) or full-bleed bands (`#C48BFF` lilac, `#FCEBF4` blush, `#FDF2CA` butter, `#DBF3E4` mint, `#0C5B42` emerald, `#4B0F31` plum) that carry visual mood without needing card borders everywhere.
-4. **Spot Fills (`3–4` vibrant accents)**: Reserved strictly for **SVG illustrations, 1 keyword marker pill, and UI status chips** (`#F6DC6B` yellow, `#F25F4C` coral, `#36C2F5` cyan, `#9B5DE5` violet). Never spray spots across body text.
+1. **Ink (`1–2` roles)**: Deep near-black (`#141418`, `#10152B`, or `#18181D`) for headlines, dark anchor cards, and crisp text. Ensures `≥ 4.5:1` contrast effortlessly over white or pastel surfaces.
+2. **Canvas & Surface (`1–2` roles)**: Crisp pure white (`#FFFFFF`) paired with cool whisper surface strips (`#F7F8FB` / `#F8F9FA`) for modern fintech, SaaS, and consumer apps—or deep atmospheric `#0D1017` for dark studios. **Never default to warm cream/beige off-white paper.**
+3. **Section Stages (`2–4` distinct pastel or dark contrast blocks)**: Rounded containers (`border-radius: 20px–24px`) or full-bleed bands (`#D9C2FA` lilac, `#DDF1FD` ice-sky, `#EFFA7A` electric lime-butter, `#FCEBF4` blush, `#18181D` dark obsidian) that create visual polarity and delight without wireframe clutter.
+4. **Spot Fills (`3–4` vibrant accents)**: Reserved strictly for **visual thumbnails, keyword marker pills, chart bars, and UI status chips** (`#CFA4FA` lilac, `#EFFA7A` lime, `#36C2F5` cyan, `#F25F4C` coral). Never spray spots across body text.
 
 ---
 
@@ -52,11 +55,11 @@ Match letterform geometry and weight directly to the brand's visual strokes:
 
 ## 4. Asset-First Pipeline, 5-Part Prompt Formula & Brand Style Lock
 
-Never hand-code character illustrations, portraits, editorial scenes, or thumbnails using SVG `<circle>`/`<polygon>` primitives or CSS shapes in HTML/CSS. **Generate real image assets FIRST** (`image-generator` or real photography in `./assets/`), inspect them visually, and embed them cleanly with `<img>`. Reserve inline `<svg>` strictly for micro-UI system glyphs (`<= 24px`) with explicit numeric `width`/`height` (never `height="auto"`), data charts, and the brand logomark.
+Never hand-code character illustrations, portraits, editorial scenes, or thumbnails using SVG `<circle>`/`<polygon>` primitives or CSS shapes in HTML/CSS. **Generate real image assets FIRST** (`image-generator` or real photography in `./assets/`), inspect them visually, and embed them cleanly with `<img>`. Reserve inline `<svg>` strictly for micro-UI system glyphs (`<= 24px`) with explicit numeric `width`/`height` (never `height="auto"`), data charts, the brand logomark, and token-bound miniature avatar busts (`fill="var(--...)"`). Never reuse unrelated abstract spot images inside human avatar stacks—keep 1:1 asset-role match.
 
 **Brand Style Lock & 5-Part Prompt Formula** (apply identically across all assets in one project so images share one cohesive world):
 1. **Subject & Composition**: Exact focal figure/object + negative space margin for cropping (`bottom-right corner` or `centered 4:5 portrait`).
-2. **Brand Paper & Palette Hex Lock**: Exact background paper color (`#F6F3EA` warm cream / `#FFFFFF` gallery) + `2–3` exact spot/ink hex codes.
+2. **Canvas & Palette Hex Lock**: Exact background canvas color (`#FFFFFF` crisp white / `#F7F8FB` cool whisper / `#18181D` obsidian) + `2–3` exact spot/ink hex codes.
 3. **Medium & Stroke Weight**: Consistent medium across every asset (`2px black ink monoline + flat gouache fills`, `35mm editorial daylight film`, or `matte anodized studio render`).
 4. **Lighting & Camera Angle**: Shared light direction and lens (`soft diffused overhead daylight`, `eye-level editorial 50mm`).
 5. **Negative Constraints**: Explicitly forbid text labels, watermarks, floating gradients, neon glow, or inconsistent background colors.
@@ -64,7 +67,7 @@ Never hand-code character illustrations, portraits, editorial scenes, or thumbna
 Every landing page must include **at least 2 of these 3 real visual layers**:
 
 1. **Pre-Generated Hero Narrative Art (`./assets/*.png|webp`)**:
-   - *Illustrated Spot Badges*: For playful/collaborative brands, generate 3–4 distinctive editorial character spot illustrations (`image-generator`) matched to the hero paper color with consistent linework and spot fills.
+   - *Illustrated Spot Badges*: For playful/collaborative brands, generate 3–4 distinctive editorial character spot illustrations (`image-generator`) matched to the hero canvas color with consistent linework and spot fills.
    - *Editorial Still-Life / Lifestyle Photography / 3D Renders*: For healthcare, real estate, DTC, luxury, fintech, or hospitality, generate crisp daylight or tactile studio imagery before authoring layout CSS.
 2. **Art-Directed Mini-UI Vignettes (Built Around Real Thumbnails, Charts & Color Bands)**:
    - See `database/dashboard-ui-vignettes.md`. Mount workflows in miniature inside a rounded pastel/contrasting stage (`24px` radius), populated with **real thumbnails (`<img>`), tinted sub-panels, and data/UI graphics**—never stacked text lines posing as UI.

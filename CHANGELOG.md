@@ -5,7 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] - 2026-11-28
+## [Unreleased] - 2026-11-29
+
+### Added
+- **Domain-First Visual Style Gallery (`anti-slop-design/references/style-gallery/`)**: Added 5 visual reference previews + `README.md` mapping business domains (`fintech`, `B2B SaaS`, `social`, `healthcare`, `real estate`, `agencies`, `EdTech`, `travel`) so UI intake asks business + website purpose first, searches `database/` first, and presents only best-suited style options.
+- **Monterey E-Wallet Blueprint (`anti-slop-design/database/fintech-banking.md`)**: Added **Variant C — Crisp White + Staggered Pastel Bento E-Wallet** with crisp `#FFFFFF` canvas, pastel lilac/lime/ice-sky stages, dark obsidian anchors, tilted card + chart hero, and asymmetric trial row.
+
+### Changed
+- **Eliminated Warm-Paper Default Bias**: Updated `anti-patterns.md`, `design-tokens.md`, `art-direction-and-assets.md`, `review-prompt.md`, `INDEX.md`, `bento-card-architecture.md`, `social-collaboration-saas.md`, and `b2b-crm-productivity-saas.md` to default light UIs to crisp `#FFFFFF` / `#F7F8FB` instead of beige/cream paper, plus added 1:1 asset-role matching, `:root` SVG fill tokenization, overlay clearance review checks, and stateful icon-button label targeting (`component-states.md`).
+- **Linter Precision (`lint-design.mjs`)**: Scoped `REPEATED_ICON_CARD_GRID` class matching away from hyphenated BEM classes (`.wallet-card-object`, `.card-holder-name`) with regression test in `lint-design.test.mjs`.
+
+## [1.1.1] - 2026-11-25
 
 ### Added
 - **Zero-Dependency Browser & Viewport Auditor (`shared/scripts/audit-browser.mjs`)**: Drives local Chrome/Chromium/Edge via CDP over Node `WebSocket` across `1440px`, `768px`, and `390px` viewports to catch `HORIZONTAL_OVERFLOW`, `CLIPPED_OR_OFFSCREEN`, `BROKEN_IMAGE`, `TOUCH_TARGET_TOO_SMALL` (`< 24×24px`), `HERO_H1_NOT_VISIBLE`, `TRANSPARENT_HEADER_COLLISION`, `COMPUTED_LOW_CONTRAST`, and `SVG_LABEL_COLLISION`, with `--screenshots` PNG capture (`shared/scripts/tests/audit-browser.test.mjs`).

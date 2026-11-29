@@ -14,7 +14,10 @@ Orchestrate a unified audit and redesign pipeline across security, web platform 
 Run all four domain skills sequentially under a shared state, one combined report, and controlled approval gates.
 
 ## UI Generation & Redesign Pre-Check
-Before building new UI or redesigning slop pages: set **Brand vs Product** mode and **Variance / Motion / Density** dials (`anti-slop-design/references/art-direction-and-assets.md`), lookup `anti-slop-design/database/INDEX.md`, ask **"What does 'premium' mean for your brand?"**, and use `audit-browser.mjs` (or Playwright MCP) to inspect desktop/tablet/mobile visually.
+Before building new UI or redesigning slop pages:
+1. Extract the user's **business type and main website purpose** from the prompt (if missing, ask that first before showing style choices).
+2. Lookup `anti-slop-design/database/INDEX.md` + matching `database/<category>.md`, then present **only the visual options and `anti-slop-design/references/style-gallery/` previews best suited to that business** (never default to warm beige paper or dump unrelated `01..05` styles).
+3. Inspect desktop/tablet/mobile visually via `audit-browser.mjs` (or Playwright MCP).
 
 ## Modes
 - **Lite**: Runs Lite mode across all 4 skills sequentially. Max 3 files per step.

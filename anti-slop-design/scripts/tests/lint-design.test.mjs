@@ -261,3 +261,38 @@ export function Page() {
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('Does not false-trigger REPEATED_ICON_CARD_GRID on hyphenated card classes alongside repeat(3, ...) steps', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'lint-bem-card-'));
+  try {
+    await writeFile(join(dir, 'wallet.html'), `<!doctype html>
+<html lang="en">
+<head>
+  <style>
+    :root {
+      --surface: #ffffff;
+      --ink: #141418;
+    }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body { background: var(--surface); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="wallet-card-object">
+      <div class="card-top">chip</div>
+      <div class="card-holder-name">Alex Rivera</div>
+      <div class="card-last4">4829</div>
+    </div>
+    <ol class="steps">
+      <li>1</li><li>2</li><li>3</li>
+    </ol>
+  </main>
+</body>
+</html>`);
+    const res = runLinter(dir);
+    assert.equal(res.exitCode, 0, `Expected 0 findings on hyphenated card classes, got: ${JSON.stringify(res.data?.findings)}`);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

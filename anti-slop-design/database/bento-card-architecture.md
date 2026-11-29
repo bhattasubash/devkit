@@ -30,7 +30,7 @@ Never stack identical 3-up text boxes. Alternate asymmetric track ratios across 
 
 ## 3. Surface, Color & Border Philosophy (No Wireframe Clutter)
 
-1. **The Card Surface Carries the Mood**: Style cards directly with soft pastel/tinted surfaces (`#F1F5FF` ice blue, `#F2EEFF` lilac, `#FCEBF4` blush, `#FEF6D8` butter, `#E6F7ED` mint, `#F6F3EA` warm paper) instead of putting bordered white boxes inside colored boxes.
+1. **The Card Surface Carries the Mood**: Style cards directly with soft pastel/tinted surfaces (`#DDF1FD` ice sky, `#D9C2FA` lilac, `#EFFA7A` lime-butter, `#FCEBF4` blush, `#E6F7ED` mint, `#F7F8FB` cool whisper) on a crisp `#FFFFFF` canvas instead of warm beige paper or bordered white boxes inside colored boxes.
 2. **Dark / Saturated Focal Anchor (`1–2` per Grid)**: Invert 1–2 focal cards into deep ink (`#10152B`) or saturated brand accent (`#4F46E5` / `#CC3519`) with white typography to anchor eye tracking across the grid (*nue*, *Mallik*).
 3. **Whisper Hairlines Over Heavy Black Borders**: Use either borderless soft-tinted surfaces with whisper shadow (`0 2px 10px rgba(16, 21, 43, 0.04)`) or `1px solid rgba(16, 21, 43, 0.07)`. **Never** draw heavy `1.5px–2px` black outlines around every nested pill, chip, meter, and sub-panel inside a card.
 4. **45–55% Open Breathing Space**: Leave calm empty tinted surface around the text and visual focal point so the card reads in under 1 second.

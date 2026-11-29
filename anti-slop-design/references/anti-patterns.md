@@ -8,8 +8,8 @@ Walk every table during the **Audit** phase. For each pattern found, record: fil
 
 | Pattern to Avoid | What to Do Instead | When It's Acceptable | Severity |
 |-----------------|-------------------|---------------------|----------|
-| Harsh or decorative gradients, gradient backgrounds | One flat background color from your token set. | A gradient that carries meaning: a data scale, a brand signature, or a deliberate design decision documented in `DESIGN.md`. | Reflex |
-| Pure white (`#fff`, `#ffffff`) backgrounds | A slightly tinted neutral (`--color-neutral-50`). | When contrast requirements or brand guidelines specifically call for pure white. State the reason. | Reflex |
+| Harsh or decorative gradients, gradient backgrounds | One flat crisp surface (`#ffffff` or `#f7f8fb`) or a single intentional luminous hero stage. | A gradient that carries meaning: a data scale, a brand signature, or a deliberate design decision documented in `DESIGN.md`. | Reflex |
+| Warm beige/parchment off-white paper (`#f6f4ef`, `#f6f3ea`, `#f7f0e6`) used as default SaaS/fintech canvas | Crisp pure white (`#ffffff`) paired with cool whisper surfaces (`#f7f8fb`) and vibrant pastel/dark bento stages (`#d9c2fa`, `#ddf1fd`, `#effa7a`, `#18181d`). | Only when the user explicitly selects an editorial print style from `style-gallery/`. | Floor |
 | Rainbow coloring, neon accents without purpose | Use **Ink + Paper + 2–4 Pastel Stage Tints + Spot Fills** from `:root` tokens. | Multi-color spots are intentional inside custom SVG illustrations and 1 hero keyword highlight, grounded by dark ink (`#141414`). | Reflex |
 | Generic pastel palettes, the purple-and-black AI default | A palette derived from the matching `database/*.md` blueprint or the brand's real world. No default AI color schemes. | Never acceptable as a default. | Floor |
 | Many color shades and opacities scattered through CSS | Declare Paper, Ink, Stage, and Semantic tokens cleanly inside `:root`. Zero un-tokenized literal `#hex`/`rgb()` scattered outside `:root`. | Never. All colors go through tokens. | Floor |

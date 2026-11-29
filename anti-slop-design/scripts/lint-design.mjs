@@ -605,9 +605,9 @@ async function lintMarkupFile(filePath) {
     }
   }
 
-  // Repeated 3-column generic icon-card grid detection
+  // Repeated 3-column generic icon-card grid detection (ignore hyphenated BEM classes like wallet-card-object)
   const hasThreeColGrid = /grid-cols-3|repeat\s*\(\s*3\s*,/i.test(content);
-  const cardBlocks = [...visibleContent.matchAll(/<(?:div|article)\b[^>]*class(?:Name)?=["'][^"']*\bcard\b[^"']*["'][^>]*>[\s\S]*?<\/(?:div|article)>/gi)];
+  const cardBlocks = [...visibleContent.matchAll(/<(?:div|article)\b[^>]*class(?:Name)?=["'](?:[^"']*\s)?card(?:\s[^"']*)?["'][^>]*>[\s\S]*?<\/(?:div|article)>/gi)];
   const emojiIcons = [...visibleContent.matchAll(new RegExp(EMOJI_ICON_RE.source, 'gu'))];
 
   if ((hasThreeColGrid && cardBlocks.length >= 3) || (hasThreeColGrid && emojiIcons.length >= 1) || emojiIcons.length >= 3) {
