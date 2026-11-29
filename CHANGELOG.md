@@ -10,14 +10,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Domain-First Visual Style Gallery (`anti-slop-design/references/style-gallery/`)**: Added 5 visual reference previews + `README.md` mapping business domains (`fintech`, `B2B SaaS`, `social`, `healthcare`, `real estate`, `agencies`, `EdTech`, `travel`) so UI intake asks business + website purpose first, searches `database/` first, and presents only best-suited style options.
 - **Monterey E-Wallet Blueprint (`anti-slop-design/database/fintech-banking.md`)**: Added **Variant C — Crisp White + Staggered Pastel Bento E-Wallet** with crisp `#FFFFFF` canvas, pastel lilac/lime/ice-sky stages, dark obsidian anchors, tilted card + chart hero, and asymmetric trial row.
-
-### Changed
-- **Eliminated Warm-Paper Default Bias**: Updated `anti-patterns.md`, `design-tokens.md`, `art-direction-and-assets.md`, `review-prompt.md`, `INDEX.md`, `bento-card-architecture.md`, `social-collaboration-saas.md`, and `b2b-crm-productivity-saas.md` to default light UIs to crisp `#FFFFFF` / `#F7F8FB` instead of beige/cream paper, plus added 1:1 asset-role matching, `:root` SVG fill tokenization, overlay clearance review checks, and stateful icon-button label targeting (`component-states.md`).
-- **Linter Precision (`lint-design.mjs`)**: Scoped `REPEATED_ICON_CARD_GRID` class matching away from hyphenated BEM classes (`.wallet-card-object`, `.card-holder-name`) with regression test in `lint-design.test.mjs`.
-
-## [1.1.1] - 2026-11-25
-
-### Added
 - **Zero-Dependency Browser & Viewport Auditor (`shared/scripts/audit-browser.mjs`)**: Drives local Chrome/Chromium/Edge via CDP over Node `WebSocket` across `1440px`, `768px`, and `390px` viewports to catch `HORIZONTAL_OVERFLOW`, `CLIPPED_OR_OFFSCREEN`, `BROKEN_IMAGE`, `TOUCH_TARGET_TOO_SMALL` (`< 24×24px`), `HERO_H1_NOT_VISIBLE`, `TRANSPARENT_HEADER_COLLISION`, `COMPUTED_LOW_CONTRAST`, and `SVG_LABEL_COLLISION`, with `--screenshots` PNG capture (`shared/scripts/tests/audit-browser.test.mjs`).
 - **Motion, Color, Slop & UX Expansions**:
   - `anti-slop-design/references/motion-rules.md` (asymmetric enter/exit timing, `scale(0.92–0.97)` pops, compositor-only rules, stagger caps, context lenses) and `anti-slop-design/references/action-modes.md` (`polish`, `extract`, `clarify`, `quieter`, `bolder`).
@@ -27,14 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Category index (`INDEX.md`) routing SaaS, agency, fintech, EdTech, healthcare, real estate, travel, UI vignette, and modular bento requests.
   - Domain blueprints: `b2b-crm-productivity-saas.md`, `social-collaboration-saas.md`, `creative-digital-agency.md`, `fintech-banking.md`, `education-edtech.md`, `healthcare-wellness.md`, `real-estate-proptech.md`, and `travel-hospitality.md`.
   - Component blueprints: `dashboard-ui-vignettes.md` (6 mini-UI window recipes + framing rules) and `bento-card-architecture.md` (exact 12-column row ratios, `20–24px` / `12–16px` nested radii, `24–28px` padding, whisper `1px` hairlines, copy ceiling, and 6 card interior archetypes distilled from 16 card-design training screens).
-- **Art-Direction & Asset-First Reference (`anti-slop-design/references/art-direction-and-assets.md`)**: Pre-build **Brand vs. Product** mode, **Variance / Motion / Density** dials, 7 hero archetypes, inline voice modulation, 5-part style-locked asset prompt formula, and **Ink + Paper + Stages + Spots** token model.
-- **Token & Anti-Pattern Guides (`design-tokens.md`, `anti-patterns.md`, `review-prompt.md`)**: Codified OKLCH tinted neutrals, fluid `clamp()` display type, `minmax(0, 1fr)` grid safety, sticky header scrims, asymmetric motion tokens, and live viewport review checks.
-- **Linter Rules & Unit Tests (`anti-slop-design/scripts/lint-design.mjs`, `lint-design.test.mjs`)**: Added `TEXT_WALL_CARD` detection for prose-heavy cards lacking visual primitives and updated `AI_DEFAULT_FONT` to validate `:root` `--font-*` tokenization (bringing `node --test` to `91` passing tests).
+- **Art-Direction & Asset-First Reference (`anti-slop-design/references/art-direction-and-assets.md`)**: Pre-build **Brand vs. Product** mode, **Variance / Motion / Density** dials, 7 hero archetypes, inline voice modulation, 5-part style-locked asset prompt formula, and **Ink + Canvas + Stages + Spots** token model.
+- **Linter Rules & Unit Tests (`anti-slop-design/scripts/lint-design.mjs`, `lint-design.test.mjs`)**: Added `TEXT_WALL_CARD` detection for prose-heavy cards lacking visual primitives, `:root` `--font-*` Google Font validation, and hyphenated BEM class scoping on `REPEATED_ICON_CARD_GRID` (`node --test`: `96` passing tests).
 - **Before & After Visual Showcase (`README.md`, `docs/assets/`)**: Embedded ZoomSphere and Plumb before/after home hero screenshots and documented test suites and benchmark clears.
 
 ### Changed
-- **Skill Intake Routing (`SKILL.md`, `anti-slop-design/SKILL.md`)**: Integrated design database lookup, asset-first workflow, and bento card interior discipline into pre-build intake while staying under the 100-line `SKILL.md` budget.
-- **Token & Anti-Pattern Guides (`design-tokens.md`, `anti-patterns.md`)**: Codified Ink/Paper/Stage/Spot tokens, whisper `1px` hairlines vs. nested wireframe boxes, exact bento spacing/radii, and interior card craft rules.
+- **Eliminated Warm-Paper Default Bias**: Updated `anti-patterns.md`, `design-tokens.md`, `art-direction-and-assets.md`, `review-prompt.md`, `INDEX.md`, `bento-card-architecture.md`, `social-collaboration-saas.md`, and `b2b-crm-productivity-saas.md` to default light UIs to crisp `#FFFFFF` / `#F7F8FB` instead of beige/cream paper, plus added 1:1 asset-role matching, `:root` SVG fill tokenization, overlay clearance review checks, and stateful icon-button label targeting (`component-states.md`).
+- **Skill Intake Routing (`SKILL.md`, `anti-slop-design/SKILL.md`)**: Enforced business-first intake, database lookup before style options, domain-matched `style-gallery/` selection, asset-first workflow, and bento card interior discipline while staying under the 100-line `SKILL.md` budget.
+- **Token & Anti-Pattern Guides (`design-tokens.md`, `anti-patterns.md`, `review-prompt.md`)**: Codified OKLCH tinted neutrals, fluid `clamp()` display type, `minmax(0, 1fr)` grid safety, sticky header scrims, asymmetric motion tokens, whisper `1px` hairlines, and live viewport review checks.
 
 ## [1.1.1] - 2026-11-25
 
