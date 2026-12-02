@@ -253,4 +253,3 @@ Released under the [MIT License](LICENSE).
 ---
 
 Built by [Subash Bhatta](https://subashbhatta.me)
-
