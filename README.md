@@ -249,3 +249,8 @@ If devkit caught something your agent missed, a star helps other developers find
 ## License
 
 Released under the [MIT License](LICENSE).
+
+---
+
+Built by [Subash Bhatta](https://subashbhatta.me)
+
